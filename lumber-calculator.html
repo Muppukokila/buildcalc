@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+  <title>Lumber Calculator – Estimate Boards, Length & Cost | BuildCalc</title>
+  <meta name="description" content="Estimate lumber board quantities, total length, waste and material cost for your construction project with the free BuildCalc Lumber Calculator.">
+  <link rel="canonical" href="https://buildcalc.co.in/lumber-calculator.html">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/lumber.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">B</span>
+      <span>BuildCalc</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="index.html#calculators">Calculators</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumbs">
+      <a href="index.html">Home</a> / Lumber Calculator
+    </div>
+    <h1>Free Lumber Calculator</h1>
+    <p>Estimate the number of lumber boards, total length, extra material and approximate project cost.</p>
+  </div>
+</section>
+
+<main class="container calc-page-wrap">
+  <div class="calc-layout">
+
+    <section class="calc-panel">
+      <h2>Enter Your Project Details</h2>
+
+      <form id="lumberForm" class="calc-form-grid">
+
+        <div class="field">
+          <label for="unit">Measurement unit</label>
+          <select id="unit">
+            <option value="ft">Feet</option>
+            <option value="m">Metres</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="totalLength">Total required lumber length</label>
+          <input type="number" id="totalLength" min="0.01" step="any" value="100" required>
+        </div>
+
+        <div class="field">
+          <label for="boardLength">Length of each board</label>
+          <input type="number" id="boardLength" min="0.01" step="any" value="8" required>
+        </div>
+
+        <div class="field">
+          <label for="boardWidth">Board width (inches)</label>
+          <input type="number" id="boardWidth" min="0.01" step="any" value="6" required>
+        </div>
+
+        <div class="field">
+          <label for="boardThickness">Board thickness (inches)</label>
+          <input type="number" id="boardThickness" min="0.01" step="any" value="2" required>
+        </div>
+
+        <div class="field">
+          <label for="waste">Extra material / waste (%)</label>
+          <input type="number" id="waste" min="0" max="100" step="any" value="10" required>
+        </div>
+
+        <div class="field">
+          <label for="price">Price per board (optional)</label>
+          <input type="number" id="price" min="0" step="any" value="0">
+        </div>
+
+        <div class="field">
+          <label for="currency">Currency symbol</label>
+          <select id="currency">
+            <option value="$">USD ($)</option>
+            <option value="£">GBP (£)</option>
+            <option value="€">EUR (€)</option>
+            <option value="₹">INR (₹)</option>
+            <option value="C$">CAD (C$)</option>
+            <option value="A$">AUD (A$)</option>
+          </select>
+        </div>
+
+        <div class="calc-actions">
+          <button type="submit" class="button">Calculate Lumber</button>
+          <button type="reset" class="button button-secondary">Reset</button>
+        </div>
+
+      </form>
+
+      <p id="lumberError" class="form-error" role="alert"></p>
+    </section>
+
+    <section class="result-panel" id="lumberResults" hidden>
+      <h2>Your Lumber Estimate</h2>
+
+      <div class="result-main">
+        <span>Boards to purchase (including waste)</span>
+        <strong id="boardsResult">0</strong>
+      </div>
+
+      <div class="result-list">
+        <div><span>Boards before waste</span><strong id="baseBoards">0</strong></div>
+        <div><span>Total required length</span><strong id="requiredLength">0</strong></div>
+        <div><span>Total purchased length</span><strong id="purchasedLength">0</strong></div>
+        <div><span>Extra length</span><strong id="extraLength">0</strong></div>
+        <div><span>Board cross-sectional area</span><strong id="crossArea">0</strong></div>
+        <div><span>Estimated total cost</span><strong id="totalCost">Not entered</strong></div>
+      </div>
+
+      <p class="result-note">
+        This is a material estimate. Actual board availability, cutting layouts,
+        defects and project design may change the quantity required.
+      </p>
+    </section>
+
+  </div>
+
+  
+<section class="content-panel">
+  <h2>Lumber Calculator – Estimate Boards, Length and Cost</h2>
+
+  <p>
+    Use this lumber calculator to estimate how many boards you need for a
+    woodworking, flooring, framing or general construction project. Enter
+    your total required length, board dimensions and waste allowance to
+    calculate the number of boards to purchase and their estimated cost.
+  </p>
+
+  <h3>How to Use the Lumber Calculator</h3>
+  <ol>
+    <li>Select your preferred measurement unit: feet or metres.</li>
+    <li>Enter the total length of lumber required for your project.</li>
+    <li>Enter the length of one board.</li>
+    <li>Enter the board width and thickness in inches.</li>
+    <li>Add a waste percentage for offcuts and unusable material.</li>
+    <li>Optionally enter the price per board to estimate your total cost.</li>
+    <li>Click Calculate to view your lumber requirements.</li>
+  </ol>
+
+  <h3>Lumber Calculator Formulas</h3>
+  <p>The calculator uses the following formulas to estimate the material needed:</p>
+
+  <h4>1. Boards Required Before Waste</h4>
+  <p>
+    <strong>Boards = Round up (Total Required Length ÷ Length of One Board)</strong>
+  </p>
+  <p>
+    The result is rounded up because you cannot purchase a fraction of a
+    standard board.
+  </p>
+
+  <h4>2. Boards Including Waste</h4>
+  <p>
+    <strong>Boards to Buy = Round up (Boards Required × (1 + Waste % ÷ 100))</strong>
+  </p>
+  <p>
+    The waste allowance provides extra material for cutting, trimming and
+    measurement errors.
+  </p>
+
+  <h4>3. Total Purchased Length</h4>
+  <p>
+    <strong>Purchased Length = Boards to Buy × Length of One Board</strong>
+  </p>
+
+  <h4>4. Extra Length</h4>
+  <p>
+    <strong>Extra Length = Purchased Length − Total Required Length</strong>
+  </p>
+
+  <h4>5. Board Cross-Sectional Area</h4>
+  <p>
+    <strong>Cross-Sectional Area = Board Width × Board Thickness</strong>
+  </p>
+  <p>
+    Width and thickness are entered in inches, so this result is in square
+    inches. It describes the board's cross-section, not its total volume.
+  </p>
+
+  <h4>6. Estimated Lumber Cost</h4>
+  <p>
+    <strong>Total Cost = Boards to Buy × Price per Board</strong>
+  </p>
+
+  <h3>Worked Example: How Many Boards Do You Need?</h3>
+  <p>Suppose your project requires the following materials:</p>
+
+  <ul>
+    <li>Total required lumber length: 100 feet</li>
+    <li>Length of each board: 8 feet</li>
+    <li>Board width: 6 inches</li>
+    <li>Board thickness: 2 inches</li>
+    <li>Waste allowance: 10%</li>
+    <li>Price per board: $10</li>
+  </ul>
+
+  <p><strong>Step 1: Calculate the initial board count</strong></p>
+  <p>100 ÷ 8 = 12.5, rounded up to 13 boards.</p>
+
+  <p><strong>Step 2: Include the waste allowance</strong></p>
+  <p>13 × 1.10 = 14.3, rounded up to 15 boards.</p>
+
+  <p><strong>Step 3: Calculate purchased length</strong></p>
+  <p>15 × 8 = 120 linear feet.</p>
+
+  <p><strong>Step 4: Calculate extra length</strong></p>
+  <p>120 − 100 = 20 extra linear feet.</p>
+
+  <p><strong>Step 5: Calculate cross-sectional area</strong></p>
+  <p>6 × 2 = 12 square inches.</p>
+
+  <p><strong>Step 6: Estimate total cost</strong></p>
+  <p>15 × $10 = $150.</p>
+
+  <p>
+    <strong>Final estimate:</strong> Purchase 15 boards, providing 120 linear
+    feet of lumber, with an estimated total cost of $150.
+  </p>
+
+  <h3>How Much Lumber Waste Should You Allow?</h3>
+  <p>
+    The right waste allowance depends on your project, board quality and
+    cutting requirements. These are general planning estimates, not fixed
+    construction standards.
+  </p>
+
+  <ul>
+    <li><strong>5%:</strong> Simple projects with relatively few cuts.</li>
+    <li><strong>10%:</strong> General woodworking and straightforward construction.</li>
+    <li><strong>15%:</strong> Projects with more cutting, trimming or irregular lengths.</li>
+  </ul>
+
+  <h3>Common Lumber Calculation Mistakes</h3>
+  <ul>
+    <li>Forgetting to round the board count up to a whole number.</li>
+    <li>Confusing linear feet with square feet or cubic feet.</li>
+    <li>Ignoring waste from cutting and damaged material.</li>
+    <li>Assuming the nominal board size is the same as its actual dimensions.</li>
+    <li>Using a price per board that does not match the selected board length and size.</li>
+  </ul>
+
+  <h3>Frequently Asked Questions</h3>
+
+  <h4>1. How do I calculate how many lumber boards I need?</h4>
+  <p>
+    Divide your total required length by the length of one board and round
+    the result up. Then add an appropriate waste allowance.
+  </p>
+
+  <h4>2. Why should I include a lumber waste percentage?</h4>
+  <p>
+    Extra material helps account for cutting losses, trimming, defects and
+    measurement mistakes. The required allowance depends on the project.
+  </p>
+
+  <h4>3. What is the difference between nominal and actual lumber dimensions?</h4>
+  <p>
+    Nominal dimensions are the names commonly used to describe lumber sizes.
+    Actual dimensions can be smaller after drying and surfacing. Check the
+    supplier's measurements before purchasing.
+  </p>
+
+  <h4>4. Can this calculator estimate lumber cost?</h4>
+  <p>
+    Yes. Enter the price per board and the calculator multiplies it by the
+    estimated number of boards, including waste.
+  </p>
+
+  <h4>5. Does this calculator create an optimized cutting plan?</h4>
+  <p>
+    No. It estimates the number of boards using total required length.
+    It does not optimize individual cuts, board layouts or offcut reuse.
+  </p>
+
+  <h4>6. Can I use this calculator for structural framing?</h4>
+  <p>
+    It can help estimate lumber quantities, but it does not determine
+    structural board sizes, load capacity, spans or code compliance.
+    Follow approved building plans and local construction requirements.
+  </p>
+
+  <h3>Related Construction Calculators</h3>
+  <ul>
+    <li><a href="deck-material-calculator.html">Deck Material Calculator</a></li>
+    <li><a href="flooring-calculator.html">Flooring Calculator</a></li>
+    <li><a href="fence-calculator.html">Fence Calculator</a></li>
+    <li><a href="roof-area-calculator.html">Roof Area Calculator</a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-bottom">
+    <p>© 2026 BuildCalc. All rights reserved.</p>
+    <div>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy-policy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

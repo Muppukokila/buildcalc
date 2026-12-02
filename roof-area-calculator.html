@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+  <title>Roof Area Calculator – Calculate Roof Size & Materials | BuildCalc</title>
+  <meta name="description" content="Calculate roof surface area from building dimensions and roof pitch. Estimate roofing area, material coverage and extra allowance with BuildCalc.">
+  <link rel="canonical" href="https://buildcalc.co.in/roof-area-calculator.html">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/roof-area.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">B</span>
+      <span>BuildCalc</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="index.html#calculators">Calculators</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumbs">
+      <a href="index.html">Home</a> / Roof Area Calculator
+    </div>
+    <h1>Free Roof Area Calculator</h1>
+    <p>Estimate roof surface area, roof pitch adjustment and roofing material requirements.</p>
+  </div>
+</section>
+
+<main class="container calc-page-wrap">
+  <div class="calc-layout">
+
+    <section class="calc-panel">
+      <h2>Enter Building Dimensions</h2>
+
+      <form id="roofAreaForm" class="calc-form-grid">
+
+        <div class="field">
+          <label for="unit">Measurement unit</label>
+          <select id="unit">
+            <option value="ft">Feet</option>
+            <option value="m">Metres</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="length">Building length</label>
+          <input type="number" id="length" min="0.01" step="any" value="40" required>
+        </div>
+
+        <div class="field">
+          <label for="width">Building width</label>
+          <input type="number" id="width" min="0.01" step="any" value="30" required>
+        </div>
+
+        <div class="field">
+          <label for="pitchRise">Roof rise (per 12 units of run)</label>
+          <input type="number" id="pitchRise" min="0" max="100" step="any" value="6" required>
+        </div>
+
+        <div class="field">
+          <label for="overhang">Overhang on each side</label>
+          <input type="number" id="overhang" min="0" step="any" value="1" required>
+        </div>
+
+        <div class="field">
+          <label for="waste">Extra material / waste (%)</label>
+          <input type="number" id="waste" min="0" max="100" step="any" value="10" required>
+        </div>
+
+        <div class="field">
+          <label for="coverage">Material coverage per package (square units)</label>
+          <input type="number" id="coverage" min="0.01" step="any" value="100" required>
+        </div>
+
+        <div class="calc-actions">
+          <button type="submit" class="button">Calculate Roof Area</button>
+          <button type="reset" class="button button-secondary">Reset</button>
+        </div>
+
+      </form>
+
+      <p id="roofAreaError" class="form-error" role="alert"></p>
+    </section>
+
+    <section class="result-panel" id="roofAreaResults" hidden>
+      <h2>Your Roof Estimate</h2>
+
+      <div class="result-main">
+        <span>Total roof area including waste</span>
+        <strong id="roofAreaWithWaste">0</strong>
+      </div>
+
+      <div class="result-list">
+        <div><span>Building footprint area</span><strong id="footprintArea">0</strong></div>
+        <div><span>Roof pitch factor</span><strong id="pitchFactor">0</strong></div>
+        <div><span>Roof surface area</span><strong id="surfaceArea">0</strong></div>
+        <div><span>Roof area with overhang</span><strong id="overhangArea">0</strong></div>
+        <div><span>Area including waste</span><strong id="wasteArea">0</strong></div>
+        <div><span>Estimated material packages</span><strong id="packages">0</strong></div>
+      </div>
+
+      <p class="result-note">
+        This is an estimate for a simple two-sided gable roof. Complex roof shapes,
+        valleys, dormers and hips require additional measurements.
+      </p>
+    </section>
+
+  </div>
+
+  
+<section class="content-panel">
+  <h2>Roof Area Calculator – Estimate Roofing Material Requirements</h2>
+
+  <p>
+    Use this roof area calculator to estimate the surface area of a simple
+    pitched roof and the quantity of roofing material required. Enter your
+    building dimensions, roof pitch, overhang, waste allowance and material
+    coverage per package to calculate an approximate roof area and package
+    count.
+  </p>
+
+  <h3>How to Use the Roof Area Calculator</h3>
+  <ol>
+    <li>Select feet or metres as your measurement unit.</li>
+    <li>Enter the building length and width.</li>
+    <li>Enter the roof rise per 12 units of horizontal run.</li>
+    <li>Enter the overhang on each side.</li>
+    <li>Add a waste percentage for cutting and installation.</li>
+    <li>Enter the roofing material coverage per package.</li>
+    <li>Click Calculate to view your roof area and package estimate.</li>
+  </ol>
+
+  <h3>Roof Area Calculator Formulas</h3>
+  <p>
+    A pitched roof has a larger surface area than the building's horizontal
+    footprint. The calculator uses the roof pitch to estimate this difference.
+  </p>
+
+  <h4>1. Building Footprint</h4>
+  <p><strong>Footprint = Building Length × Building Width</strong></p>
+
+  <h4>2. Roof Pitch Factor</h4>
+  <p>
+    <strong>Pitch Factor = √(1 + (Rise ÷ 12)²)</strong>
+  </p>
+  <p>
+    For example, a 6:12 roof rises 6 units for every 12 units of horizontal
+    run. Its pitch factor is approximately 1.118.
+  </p>
+
+  <h4>3. Estimated Roof Surface Area</h4>
+  <p>
+    <strong>Roof Surface Area = Building Footprint × Pitch Factor</strong>
+  </p>
+
+  <h4>4. Building Dimensions Including Overhang</h4>
+  <p>
+    <strong>Adjusted Length = Building Length + (2 × Overhang)</strong>
+  </p>
+  <p>
+    <strong>Adjusted Width = Building Width + (2 × Overhang)</strong>
+  </p>
+
+  <h4>5. Roof Area Including Overhang</h4>
+  <p>
+    <strong>
+      Roof Area with Overhang = Adjusted Length × Adjusted Width × Pitch Factor
+    </strong>
+  </p>
+
+  <h4>6. Roof Area Including Waste</h4>
+  <p>
+    <strong>Area with Waste = Roof Area with Overhang × (1 + Waste % ÷ 100)</strong>
+  </p>
+
+  <h4>7. Roofing Packages Required</h4>
+  <p>
+    <strong>
+      Packages = Round up (Area with Waste ÷ Coverage per Package)
+    </strong>
+  </p>
+  <p>
+    The package count is rounded up because roofing materials are generally
+    purchased in complete packages.
+  </p>
+
+  <h3>Worked Example: Calculate Roof Area</h3>
+  <p>Consider a building with these dimensions:</p>
+
+  <ul>
+    <li>Building length: 40 feet</li>
+    <li>Building width: 30 feet</li>
+    <li>Roof pitch: 6:12</li>
+    <li>Overhang on each side: 1 foot</li>
+    <li>Waste allowance: 10%</li>
+    <li>Material coverage: 100 square feet per package</li>
+  </ul>
+
+  <p><strong>Step 1: Calculate the building footprint</strong></p>
+  <p>40 × 30 = 1,200 square feet.</p>
+
+  <p><strong>Step 2: Calculate the roof pitch factor</strong></p>
+  <p>√(1 + (6 ÷ 12)²) = approximately 1.118.</p>
+
+  <p><strong>Step 3: Calculate the roof surface area</strong></p>
+  <p>1,200 × 1.118 = approximately 1,341.64 square feet.</p>
+
+  <p><strong>Step 4: Include the overhang</strong></p>
+  <p>
+    Adjusted length = 40 + 2 = 42 feet.
+    Adjusted width = 30 + 2 = 32 feet.
+  </p>
+  <p>42 × 32 = 1,344 square feet of adjusted footprint.</p>
+  <p>1,344 × 1.118 = approximately 1,502.64 square feet of roof area.</p>
+
+  <p><strong>Step 5: Add 10% waste</strong></p>
+  <p>1,502.64 × 1.10 = approximately 1,652.90 square feet.</p>
+
+  <p><strong>Step 6: Calculate roofing packages</strong></p>
+  <p>1,652.90 ÷ 100 = 16.53, rounded up to 17 packages.</p>
+
+  <p>
+    <strong>Final estimate:</strong> Approximately 1,502.64 square feet of
+    roof area including overhang, 1,652.90 square feet including waste,
+    and 17 packages at 100 square feet of coverage per package.
+  </p>
+
+  <h3>Understanding Roof Pitch</h3>
+  <p>
+    Roof pitch describes how much a roof rises vertically over a horizontal
+    distance of 12 units. A 4:12 pitch rises 4 inches for every 12 inches
+    of horizontal run. A 12:12 pitch rises 12 inches over the same run.
+  </p>
+
+  <ul>
+    <li><strong>2:12:</strong> Low slope roof.</li>
+    <li><strong>4:12:</strong> Moderate roof slope.</li>
+    <li><strong>6:12:</strong> Common pitched roof slope.</li>
+    <li><strong>8:12:</strong> Steeper roof slope.</li>
+    <li><strong>12:12:</strong> Steep roof with a 45-degree angle.</li>
+  </ul>
+
+  <h3>How Much Roofing Waste Should You Allow?</h3>
+  <p>
+    Roofing waste depends on the roof shape, material type, installation
+    pattern and number of cuts. These are general planning allowances:
+  </p>
+
+  <ul>
+    <li><strong>5%:</strong> Simple roof layouts with minimal cutting.</li>
+    <li><strong>10%:</strong> General planning estimate for straightforward roofs.</li>
+    <li><strong>15% or more:</strong> More complex layouts with additional cuts and details.</li>
+  </ul>
+
+  <h3>Common Roof Area Calculation Mistakes</h3>
+  <ul>
+    <li>Using the building footprint as the roof surface area without accounting for pitch.</li>
+    <li>Forgetting to include roof overhangs.</li>
+    <li>Entering roof rise as an angle instead of rise per 12 units of run.</li>
+    <li>Using material coverage in a different unit from the selected measurement system.</li>
+    <li>Ignoring waste from cutting, edges and installation.</li>
+    <li>Assuming a simple roof estimate covers hips, valleys, dormers and other complex sections.</li>
+  </ul>
+
+  <h3>Frequently Asked Questions</h3>
+
+  <h4>1. How do I calculate roof area?</h4>
+  <p>
+    Calculate the building footprint by multiplying its length by its width.
+    Then multiply the footprint by the roof pitch factor to estimate the
+    pitched roof surface area.
+  </p>
+
+  <h4>2. What does a 6:12 roof pitch mean?</h4>
+  <p>
+    A 6:12 roof pitch means the roof rises 6 units vertically for every
+    12 units of horizontal run. It has an angle of approximately 26.57 degrees.
+  </p>
+
+  <h4>3. Why should I include roof overhang?</h4>
+  <p>
+    Roof overhang extends beyond the building walls. Including it helps
+    estimate the additional roofing surface needed beyond the building footprint.
+  </p>
+
+  <h4>4. How much extra roofing material should I buy?</h4>
+  <p>
+    A waste allowance is useful for cutting, fitting and installation losses.
+    The appropriate percentage depends on the roof design and material.
+  </p>
+
+  <h4>5. Does this calculator work for every roof shape?</h4>
+  <p>
+    This calculator uses a simplified rectangular pitched-roof approximation.
+    It is best suited to straightforward roof layouts. Complex roofs with
+    hips, valleys, dormers, multiple pitches or separate sections require
+    individual area calculations.
+  </p>
+
+  <h4>6. How do I calculate the number of roofing packages?</h4>
+  <p>
+    Divide the estimated roof area including waste by the coverage per package.
+    Round the result up to the next whole package.
+  </p>
+
+  <h3>Related Construction Calculators</h3>
+  <ul>
+    <li><a href="roof-pitch-calculator.html">Roof Pitch Calculator</a></li>
+    <li><a href="concrete-calculator.html">Concrete Calculator</a></li>
+    <li><a href="lumber-calculator.html">Lumber Calculator</a></li>
+    <li><a href="deck-material-calculator.html">Deck Material Calculator</a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-bottom">
+    <p>© 2026 BuildCalc. All rights reserved.</p>
+    <div>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy-policy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

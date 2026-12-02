@@ -1,0 +1,354 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+  <title>Paint Calculator – Wall Paint & Coverage Estimator | BuildCalc</title>
+  <meta name="description" content="Estimate how much paint you need for your walls. Calculate wall area, subtract doors and windows, and estimate paint litres and cans for multiple coats.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://buildcalc.co.in/paint-calculator.html">
+  <meta property="og:title" content="Paint Calculator | BuildCalc">
+  <meta property="og:description" content="Calculate wall area and estimate paint quantity for your project.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Paint Calculator",
+    "description": "Free wall paint calculator for estimating paint quantity and coverage."
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">B</span>
+        <span>BuildCalc</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#calculators">Calculators</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">BuildCalc / Painting</p>
+        <h1>Paint Calculator</h1>
+        <p>Estimate the paint required for your walls, including multiple coats and doors or windows.</p>
+      </div>
+    </section>
+
+    <div class="container calc-page-wrap">
+      <p class="breadcrumbs"><a href="index.html">Home</a> / Paint Calculator</p>
+
+      <div class="calc-layout">
+        <section class="calc-panel">
+          <h2>Enter wall measurements</h2>
+          <p>Choose units for wall measurements and paint coverage independently.</p>
+
+          <form id="paint-form">
+            <div class="calc-form-grid">
+              <div class="field">
+                <label for="paint-unit">Measurement unit</label>
+                <select id="paint-unit">
+                  <option value="ft">Feet (ft)</option>
+                  <option value="m">Metres (m)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="paint-coverage-unit">Paint coverage unit</label>
+                <select id="paint-coverage-unit">
+                  <option value="sqft">Square feet (sq ft) per litre</option>
+                  <option value="sqm">Square metres (sq m) per litre</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="wall-length">Total wall length (<span class="paint-unit-label">ft</span>)</label>
+                <input id="wall-length" type="number" min="0.001" step="any" placeholder="e.g. 40" required>
+                <small>Add the lengths of all walls together.</small>
+              </div>
+
+              <div class="field">
+                <label for="wall-height">Wall height (<span class="paint-unit-label">ft</span>)</label>
+                <input id="wall-height" type="number" min="0.001" step="any" placeholder="e.g. 10" required>
+              </div>
+
+              <div class="field">
+                <label for="opening-area">Doors and windows area (<span class="paint-area-unit">sq ft</span>)</label>
+                <input id="opening-area" type="number" min="0" step="any" value="0" required>
+                <small>Total area not being painted.</small>
+              </div>
+
+              <div class="field">
+                <label for="paint-coats">Number of coats</label>
+                <input id="paint-coats" type="number" min="1" max="10" step="1" value="2" required>
+              </div>
+
+              <div class="field">
+                <label for="paint-coverage">
+                    Paint coverage (<span id="paint-coverage-unit-label">sq ft</span> per litre)
+                </label>
+                <input
+                  id="paint-coverage"
+                  type="number"
+                  min="0.001"
+                  step="any"
+                  value="100"
+                  required
+                >
+                <small>Check the coverage printed on your paint container.</small>
+              </div>
+
+              <div class="field">
+                <label for="paint-waste">Extra paint allowance (%)</label>
+                <input id="paint-waste" type="number" min="0" max="100" step="any" value="10" required>
+              </div>
+
+              <div class="field">
+                <label for="can-size">Paint can size (litres)</label>
+                <input id="can-size" type="number" min="0.001" step="any" value="4" required>
+              </div>
+            </div>
+
+            <div class="calc-actions">
+              <button class="button" type="submit">Calculate paint</button>
+              <button class="button button-secondary" type="reset">Reset</button>
+            </div>
+
+            <p id="paint-error" role="alert" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="result-panel" id="paint-results" hidden aria-live="polite">
+          <p class="eyebrow">Your estimate</p>
+          <h2>Paint requirements</h2>
+
+          <div class="result-main">
+            <span id="paint-litres">0</span>
+            <small>Litres of paint required</small>
+          </div>
+
+          <div class="result-list">
+            <div><span>Total wall area</span><strong id="total-wall-area">0</strong></div>
+            <div><span>Paintable wall area</span><strong id="paintable-area">0</strong></div>
+            <div><span>Area for all coats</span><strong id="total-coat-area">0</strong></div>
+            <div><span>Paint before extra allowance</span><strong id="paint-before-waste">0</strong></div>
+            <div><span>Paint cans required</span><strong id="paint-cans">0</strong></div>
+            <div><span>Total paint purchased</span><strong id="paint-purchased">0</strong></div>
+          </div>
+
+          <p class="result-note">This is an estimate. Actual paint consumption depends on surface texture, porosity, application method, colour changes and manufacturer coverage guidance.</p>
+        </section>
+      </div>
+
+      
+<section class="content-panel">
+
+  <h2>Paint Calculator: Complete Guide</h2>
+
+  <p>
+    Estimating paint before starting a project helps reduce unnecessary
+    purchases and avoid running out of paint. The BuildCalc Paint
+    Calculator estimates wall area, paintable area, paint required
+    for multiple coats and the number of paint cans to purchase.
+  </p>
+
+  <h3>What Measurements Do You Need?</h3>
+
+  <ul>
+    <li><strong>Total wall length:</strong> Add together the lengths of all walls you plan to paint.</li>
+    <li><strong>Wall height:</strong> Measure the height from floor to ceiling.</li>
+    <li><strong>Openings area:</strong> Total area of doors, windows and other sections that will not be painted.</li>
+    <li><strong>Number of coats:</strong> How many paint coats the project requires.</li>
+    <li><strong>Paint coverage:</strong> The area one litre of paint can cover, as stated by the manufacturer.</li>
+    <li><strong>Waste allowance:</strong> Extra paint for application losses and variations.</li>
+    <li><strong>Can size:</strong> The quantity of paint supplied in each container.</li>
+  </ul>
+
+  <h3>Paint Calculation Formulas</h3>
+
+  <p><strong>Total wall area:</strong></p>
+  <p>Wall area = Total wall length × Wall height</p>
+
+  <p><strong>Paintable area:</strong></p>
+  <p>Paintable area = Total wall area − Openings area</p>
+
+  <p><strong>Total area for all coats:</strong></p>
+  <p>Total coat area = Paintable area × Number of coats</p>
+
+  <p><strong>Paint required:</strong></p>
+  <p>Paint required = Total coat area ÷ Paint coverage per litre</p>
+
+  <p><strong>Paint including waste:</strong></p>
+  <p>Paint with waste = Paint required × (1 + Waste percentage ÷ 100)</p>
+
+  <p><strong>Number of cans:</strong></p>
+  <p>Cans = Round up (Paint with waste ÷ Can size)</p>
+
+  <h3>Worked Example: Painting a Room</h3>
+
+  <p>Consider a room with the following measurements:</p>
+
+  <ul>
+    <li>Total wall length: 40 feet</li>
+    <li>Wall height: 10 feet</li>
+    <li>Doors and windows area: 40 sq ft</li>
+    <li>Number of coats: 2</li>
+    <li>Paint coverage: 100 sq ft per litre</li>
+    <li>Waste allowance: 10%</li>
+    <li>Paint can size: 4 litres</li>
+  </ul>
+
+  <p><strong>Step 1: Calculate total wall area</strong></p>
+  <p>40 × 10 = 400 sq ft</p>
+
+  <p><strong>Step 2: Subtract doors and windows</strong></p>
+  <p>400 − 40 = 360 sq ft</p>
+
+  <p><strong>Step 3: Account for two coats</strong></p>
+  <p>360 × 2 = 720 sq ft</p>
+
+  <p><strong>Step 4: Calculate paint required</strong></p>
+  <p>720 ÷ 100 = 7.2 litres</p>
+
+  <p><strong>Step 5: Add 10% waste</strong></p>
+  <p>7.2 × 1.10 = 7.92 litres</p>
+
+  <p><strong>Step 6: Calculate paint cans</strong></p>
+  <p>7.92 ÷ 4 = 1.98, rounded up to 2 cans</p>
+
+  <p>
+    Therefore, the estimated purchase is two 4-litre cans,
+    providing 8 litres of paint.
+  </p>
+
+  <h3>How Much Paint Do You Need Per Square Foot?</h3>
+
+  <p>
+    Paint coverage varies according to the paint formulation, surface
+    texture, application method, colour change and surface preparation.
+    Always use the coverage information on the manufacturer's product label.
+  </p>
+
+  <p>
+    Porous, rough or unprimed surfaces may absorb more paint. A major
+    colour change may also require additional coats or a suitable primer.
+  </p>
+
+  <h3>Common Paint Calculation Mistakes</h3>
+
+  <ul>
+    <li><strong>Forgetting doors and windows:</strong> Subtract areas that will not be painted.</li>
+    <li><strong>Ignoring multiple coats:</strong> Calculate paint for every required coat.</li>
+    <li><strong>Using incorrect coverage:</strong> Check the manufacturer's coverage estimate for your specific paint.</li>
+    <li><strong>Mixing units:</strong> Enter wall dimensions, opening area and paint coverage consistently.</li>
+    <li><strong>Ignoring surface condition:</strong> Rough or porous surfaces may need more paint.</li>
+    <li><strong>Buying insufficient paint:</strong> Round up to complete cans and consider keeping some paint for touch-ups.</li>
+  </ul>
+
+  <h3>Frequently Asked Questions</h3>
+
+  <h4>1. How do I calculate how much paint I need?</h4>
+  <p>
+    Calculate the paintable wall area, multiply it by the number
+    of coats and divide by the paint's coverage per litre.
+    Add an appropriate allowance for waste.
+  </p>
+
+  <h4>2. How much area does one litre of paint cover?</h4>
+  <p>
+    Coverage depends on the paint product and surface. Check
+    the manufacturer's label rather than assuming one fixed
+    coverage rate for every paint.
+  </p>
+
+  <h4>3. Should I subtract doors and windows?</h4>
+  <p>
+    Yes. Subtract the combined area of doors, windows and other
+    sections that will not receive paint from the total wall area.
+  </p>
+
+  <h4>4. How many coats of paint should I apply?</h4>
+  <p>
+    The required number of coats depends on the paint product,
+    surface condition, primer, existing colour and desired finish.
+    Follow the manufacturer's instructions.
+  </p>
+
+  <h4>5. Does this calculator include ceilings?</h4>
+  <p>
+    The calculator estimates wall paint only. For a ceiling,
+    calculate its area separately and add it to your paintable
+    area if you are using the same paint and coverage rate.
+  </p>
+
+  <h4>6. Can I calculate paint in square metres?</h4>
+  <p>
+    Yes. Select metres and enter wall dimensions in metres,
+    opening area in square metres and paint coverage in
+    square metres per litre.
+  </p>
+
+  <h4>7. Why might actual paint consumption be higher?</h4>
+  <p>
+    Rough surfaces, porous walls, application losses, colour
+    changes and additional coats can increase paint consumption.
+  </p>
+
+  <h4>8. Does this calculator include primer?</h4>
+  <p>
+    No. Primer requirements should be calculated separately
+    according to the surface and primer manufacturer's coverage
+    information.
+  </p>
+
+  <h3>Explore More BuildCalc Tools</h3>
+
+  <ul>
+    <li><a href="flooring-calculator.html">Flooring Calculator</a></li>
+    <li><a href="concrete-calculator.html">Concrete Calculator</a></li>
+    <li><a href="roof-area-calculator.html">Roof Area Calculator</a></li>
+    <li><a href="lumber-calculator.html">Lumber Calculator</a></li>
+  </ul>
+
+</section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark">B</span><span>BuildCalc</span></a>
+        <p>Simple, practical calculators for building and home improvement projects.</p>
+      </div>
+      <div>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="current-year">2026</span> BuildCalc. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/paint.js" defer></script>
+</body>
+</html>

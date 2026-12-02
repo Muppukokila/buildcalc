@@ -1,0 +1,449 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--navy:#163a63;--blue:#2563eb;--green:#16a36a;--bg:#f6f8fb;--ink:#172033;--muted:#64748b;--line:#e5eaf1;--white:#fff;--shadow:0 14px 40px rgba(22,58,99,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:#fff;line-height:1.65}a{color:inherit}.container{width:min(1160px,calc(100% - 40px));margin-inline:auto}.skip-link{position:absolute;left:-9999px;top:8px;background:#fff;padding:10px;z-index:99}.skip-link:focus{left:8px}.site-header{height:78px;border-bottom:1px solid var(--line);background:#fff;display:flex;align-items:center}.header-inner{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:22px;font-weight:800;letter-spacing:-1px;color:var(--navy);line-height:1.05}.brand small{display:block;font-size:8px;letter-spacing:1.4px;color:var(--muted);font-weight:700;margin-top:5px}.brand-accent{color:var(--green)}.brand-mark{width:39px;height:39px;display:grid;place-items:center;background:var(--navy);color:#fff;border-radius:10px;font-weight:800}.nav{display:flex;gap:32px;align-items:center}.nav a{text-decoration:none;color:#475569;font-size:13px;font-weight:600}.nav a:hover,.footer-main a:hover{color:var(--green)}.menu-toggle{display:none;border:0;background:none;font-size:25px;color:var(--navy)}.hero{background:linear-gradient(110deg,#f7f9fc 0%,#f2f6fb 60%,#edf4f7 100%);padding:76px 0 82px;overflow:hidden}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:55px}.eyebrow{font-size:10px;letter-spacing:1.8px;font-weight:800;color:var(--green);margin:0 0 16px}.eyebrow-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:8px}.hero h1{font-size:clamp(40px,5vw,62px);line-height:1.08;letter-spacing:-2.8px;color:var(--navy);margin:0 0 22px;max-width:650px}.hero h1 span{color:var(--blue)}.hero-lead,.section-lead{font-size:16px;color:var(--muted);max-width:580px}.hero-actions{display:flex;align-items:center;gap:24px;margin-top:30px}.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 20px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:700;border:1px solid transparent;cursor:pointer}.button-primary{background:var(--blue);color:#fff}.button-primary:hover{background:#174fc8}.button-secondary{background:var(--navy);color:#fff}.button-outline{border-color:#cbd5e1;background:#fff;color:var(--navy)}.button-small{padding:9px 13px;font-size:12px}.text-link{font-size:13px;font-weight:700;color:var(--navy);text-decoration:none}.hero-note{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:32px;color:var(--muted);font-size:11px}.check{color:var(--green);font-weight:800}.hero-visual{position:relative;padding:20px 25px}.plan-card{background:#fff;border:1px solid #e5eaf1;border-radius:16px;padding:22px;box-shadow:var(--shadow);transform:rotate(1deg)}.plan-top,.plan-bottom{display:flex;justify-content:space-between;align-items:center}.plan-top{font-size:9px;letter-spacing:1.5px;color:#64748b;font-weight:800}.plan-status{background:#e9f8f1;color:#138253;padding:5px 9px;border-radius:20px;font-size:8px}.blueprint{height:265px;background:#f1f6fc;border:1px solid #dce7f2;margin:18px 0;position:relative;display:grid;place-items:center;overflow:hidden;background-image:linear-gradient(#dce7f2 1px,transparent 1px),linear-gradient(90deg,#dce7f2 1px,transparent 1px);background-size:22px 22px}.blueprint-house{width:190px;position:relative;margin-top:22px}.roof-line{width:0;height:0;border-left:112px solid transparent;border-right:112px solid transparent;border-bottom:82px solid #2457a7;position:absolute;left:-17px;top:-80px}.house-body{height:115px;background:#dce9f6;border:3px solid #2457a7;position:relative}.window{position:absolute;left:25px;top:23px;width:42px;height:38px;border:3px solid #2457a7;background:#fff}.door{position:absolute;right:27px;bottom:0;width:38px;height:70px;border:3px solid #2457a7;background:#fff}.measure{position:absolute;color:#2457a7;font-size:10px;font-weight:800;background:#f1f6fc;padding:2px 7px}.measure-top{top:24px}.measure-side{right:calc(50% - 135px);top:48%}.blueprint-label{position:absolute;bottom:12px;left:14px;font-size:8px;letter-spacing:1.5px;color:#64748b}.plan-bottom small{display:block;font-size:8px;color:#94a3b8;letter-spacing:1.2px}.plan-bottom strong{font-size:13px;color:var(--navy)}.plan-icon{font-size:32px;color:var(--green)}.floating-chip{position:absolute;right:-5px;bottom:3px;background:#fff;box-shadow:var(--shadow);padding:12px 16px;border-radius:10px;display:flex;align-items:center;gap:10px}.chip-icon{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#e9f8f1;color:var(--green);font-weight:800}.floating-chip strong,.floating-chip small{display:block}.floating-chip strong{font-size:10px}.floating-chip small{font-size:9px;color:var(--muted)}.trust-strip{border-bottom:1px solid var(--line)}.trust-items{display:flex;justify-content:space-around;gap:20px;padding:18px 0;color:#64748b;font-size:11px;font-weight:600}.section{padding:82px 0}.section-soft{background:var(--bg)}.section-heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:34px}.section h2{font-size:clamp(28px,3.2vw,38px);line-height:1.2;letter-spacing:-1.3px;color:var(--navy);margin:0 0 10px}.section-heading .section-lead{margin:0}.section-count{font-size:9px;letter-spacing:1.2px;color:var(--muted);font-weight:800;border:1px solid var(--line);border-radius:20px;padding:8px 12px}.calculator-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.calc-card{padding:22px 20px;border:1px solid var(--line);border-radius:12px;background:#fff;min-height:235px;transition:transform .2s,box-shadow .2s}.calc-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.calc-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:9px;background:#edf4ff;color:var(--blue);font-size:22px}.calc-tag{font-size:8px;letter-spacing:1.4px;font-weight:800;color:var(--green);margin-top:18px}.calc-card h3{font-size:16px;color:var(--navy);margin:5px 0}.calc-card p{font-size:11px;color:var(--muted);line-height:1.6;min-height:54px}.status-pill{display:inline-block;font-size:9px;font-weight:700;color:#64748b;background:#f1f5f9;border-radius:20px;padding:5px 9px}.notice{font-size:11px;color:var(--muted);background:#f8fafc;border-left:3px solid var(--green);padding:13px 16px;margin:22px 0 0}.centered{text-align:center}.section-heading.centered{display:block}.section-heading.centered .section-lead{margin:0 auto}.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:38px}.step{padding:27px;background:#fff;border:1px solid var(--line);border-radius:12px}.step-number{font-size:11px;color:var(--green);font-weight:800;letter-spacing:1px}.step h3{font-size:17px;color:var(--navy);margin:16px 0 7px}.step p{font-size:12px;color:var(--muted);margin:0}.guide-panel{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}.guide-panel h2{max-width:460px}.guide-panel .button{margin-top:15px}.guide-list{border-top:1px solid var(--line)}.guide-list>div{display:grid;grid-template-columns:38px 1fr;gap:4px 10px;padding:17px 0;border-bottom:1px solid var(--line)}.guide-list span{grid-row:span 2;color:var(--green);font-size:11px;font-weight:800}.guide-list strong{font-size:12px;color:var(--navy)}.guide-list small{font-size:10px;color:var(--muted)}.narrow{max-width:800px}.faq-section h2{margin-bottom:28px}.faq-section details{background:#fff;border:1px solid var(--line);border-radius:9px;padding:16px 18px;margin:10px 0}.faq-section summary{font-size:13px;font-weight:700;color:var(--navy);cursor:pointer}.faq-section details p{font-size:12px;color:var(--muted);margin-bottom:0}.site-footer{background:#102d4c;color:#dbe5f0;padding:52px 0 20px}.footer-main{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;padding-bottom:38px}.brand-light{color:#fff}.brand-light .brand-mark{background:#2457a7}.brand-light small{color:#a9bacb}.footer-brand p{font-size:11px;color:#a9bacb;max-width:230px;margin-top:18px}.footer-main h3{font-size:11px;color:#fff;margin:3px 0 15px}.footer-main>div:not(:first-child) a{display:block;font-size:11px;color:#a9bacb;text-decoration:none;margin:9px 0}.footer-bottom{border-top:1px solid #29445f;padding-top:17px;display:flex;justify-content:space-between;gap:15px;color:#9db0c3;font-size:9px}.consent-banner{position:fixed;z-index:20;bottom:16px;left:50%;transform:translateX(-50%);width:min(720px,calc(100% - 28px));background:#fff;border:1px solid var(--line);box-shadow:0 12px 40px #0f172a25;border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:16px}.consent-banner[hidden]{display:none}.consent-banner p{font-size:11px;color:var(--muted);margin:0}.consent-banner a{color:var(--blue)}.consent-banner>div{display:flex;gap:7px;flex-shrink:0}
+.page-hero{background:var(--bg);padding:54px 0}.page-hero h1{font-size:42px;color:var(--navy);letter-spacing:-1.5px;margin:0 0 10px}.page-hero p{color:var(--muted);max-width:700px}.prose{max-width:820px;padding:48px 0 80px}.prose h2{font-size:22px;color:var(--navy);margin-top:32px}.prose h3{font-size:16px;color:var(--navy);margin-top:22px}.prose p,.prose li{font-size:14px;color:#475569}.prose a{color:var(--blue)}.contact-box{background:var(--bg);padding:22px;border-radius:10px}
+@media(max-width:900px){.hero-grid{gap:25px}.calculator-grid{grid-template-columns:repeat(2,1fr)}.footer-main{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.container{width:min(100% - 30px,1160px)}.site-header{height:68px}.menu-toggle{display:block}.nav{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;padding:18px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:18px;z-index:10}.nav.open{display:flex}.hero{padding:52px 0 58px}.hero-grid{grid-template-columns:1fr}.hero h1{font-size:43px}.hero-visual{padding:12px 8px 25px}.blueprint{height:220px}.trust-items{flex-direction:column;gap:7px;padding:15px 0}.section{padding:60px 0}.section-heading{display:block}.section-count{display:inline-block;margin-top:16px}.calculator-grid{grid-template-columns:1fr}.calc-card{min-height:0}.calc-card p{min-height:0}.steps-grid,.guide-panel{grid-template-columns:1fr;gap:18px}.footer-main{grid-template-columns:1fr 1fr;gap:28px 18px}.footer-bottom{flex-direction:column}.consent-banner{align-items:flex-start;flex-direction:column}.page-hero h1{font-size:34px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+
+
+/* Roof Pitch Calculator */
+
+.calc-page-wrap {
+  padding: 48px 0 72px;
+}
+
+.calc-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.calc-panel,
+.result-panel,
+.content-panel {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 24px;
+  box-shadow: 0 8px 26px rgba(22, 58, 99, 0.045);
+}
+
+.calc-panel h2,
+.result-panel h2,
+.content-panel h2 {
+  font-size: 20px;
+  color: var(--navy);
+  margin: 0 0 10px;
+}
+
+.calc-intro,
+.result-placeholder {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.calc-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+}
+
+.field input:focus,
+.field select:focus {
+  outline: 3px solid #dbeafe;
+  border-color: var(--blue);
+}
+
+.calc-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.calc-error {
+  color: #b91c1c;
+  font-size: 12px;
+  min-height: 18px;
+}
+
+.result-panel {
+  background: #f8fbff;
+  border-color: #dbe7f5;
+  min-height: 230px;
+}
+
+.result-main {
+  font-size: 35px;
+  font-weight: 800;
+  color: var(--navy);
+  margin: 16px 0 4px;
+}
+
+.result-unit {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.result-list {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+}
+
+.result-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid #e2eaf3;
+  padding: 10px 0;
+  font-size: 13px;
+}
+
+.result-list strong {
+  color: var(--navy);
+}
+
+.calc-disclaimer {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 16px;
+}
+
+.content-panel {
+  margin-top: 22px;
+}
+
+.content-panel h3 {
+  font-size: 16px;
+  color: var(--navy);
+  margin: 20px 0 7px;
+}
+
+.content-panel p,
+.content-panel li {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #526174;
+}
+
+.content-panel details {
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+}
+
+.content-panel summary {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.related-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.related-tools a {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 9px 12px;
+  text-decoration: none;
+  font-size: 12px;
+  color: var(--blue);
+}
+
+.breadcrumbs {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.breadcrumbs a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+@media (max-width: 760px) {
+  .calc-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .calc-panel,
+  .result-panel,
+  .content-panel {
+    padding: 17px;
+  }
+
+  .calc-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+
+/* Deck calculator additions */
+.field small {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+#deck-error {
+  color: #dc2626;
+  font-size: 0.9rem;
+  margin-top: 12px;
+}
+
+.result-note {
+  margin-top: 18px;
+  padding: 12px;
+  background: var(--background, #F6F8FB);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.button-secondary {
+  background: #E8EEF5;
+  color: var(--navy, #163A63);
+  border: 1px solid var(--line, #DCE3EB);
+}
+
+.button-secondary:hover {
+  background: #DCE6F1;
+}
+
+
+
+/* Clickable calculator cards */
+a.calc-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+a.calc-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(22, 58, 99, 0.12);
+}
+
+a.calc-card:focus-visible {
+  outline: 3px solid #2563EB;
+  outline-offset: 4px;
+}
+
+a.calc-card .status-pill {
+  display: inline-block;
+}
+
+
+/* Accessibility: improve text contrast */
+:root {
+  --muted: #475569;
+  --green: #087443;
+}
+
+.plan-status {
+  color: #08613b;
+}
+
+.status-pill {
+  color: #475569;
+}
+
+.plan-bottom small {
+  color: #475569;
+}
+
+
+/* BuildCalc accessibility improvements */
+
+.plan-status {
+  color: #08613b;
+}
+
+.plan-bottom small {
+  color: #475569;
+}
+
+/* Improve footer readability */
+
+
+/* Make breadcrumb links distinguishable */
+.breadcrumbs a {
+  color: #174a85;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Make related calculator links easier to tap */
+.related-tools a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 11px 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Improve keyboard visibility */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+
+
+
+/* Final contrast corrections */
+.brand-accent {
+  color: #066039 !important;
+}
+
+footer.site-footer {
+  background-color: #0b2239 !important;
+  color: #ffffff !important;
+}
+
+.site-footer .footer-brand p,
+.site-footer .footer-main a,
+.site-footer .footer-bottom {
+  color: #ffffff !important;
+}
+
+/* Larger footer links for mobile users */
+.site-footer .footer-main a {
+  display: inline-flex !important;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+
+
+/* Final accessibility contrast fixes */
+.brand-accent {
+  color: #066039 !important;
+}
+
+.site-footer .brand-accent {
+  color: #86efac !important;
+}
+
+footer.site-footer {
+  background-color: #0b2239 !important;
+  color: #ffffff !important;
+}
+
+.site-footer .footer-brand p,
+.site-footer .footer-main a,
+.site-footer .footer-bottom {
+  color: #ffffff !important;
+}
+
+/* Accessibility: improve touch target sizes */
+.site-footer .footer-main a,
+.related-tools a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 12px;
+}
+
+.site-footer .footer-main a {
+  margin: 4px 0;
+}
+
+.related-tools {
+  gap: 10px;
+}
+
+/* Paint calculator: improve sidebar touch targets */
+.content-panel ul li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 8px 0;
+}
+
+/* Improve breadcrumb touch target */
+.breadcrumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 8px 4px;
+}
+
+/* Improve header brand touch target */
+.site-header a.brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+}
+
+
+/* Concrete Calculator - Additional Features */
+
+#concrete-price,
+#concrete-currency,
+#concrete-truck-capacity,
+#concrete-depth-unit {
+  width: 100%;
+}
+
+#concrete-copy {
+  margin-top: 12px;
+}
+
+#concrete-copy-status {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #166534;
+}
+
+#concrete-results .result-list strong {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  #concrete-results .result-list > div {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+}

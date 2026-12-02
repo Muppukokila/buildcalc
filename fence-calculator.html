@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+  <title>Fence Calculator – Posts, Panels & Pickets | BuildCalc</title>
+  <meta name="description" content="Estimate fence posts, panels, rails and pickets for your fencing project. Free fence calculator with feet and metre measurements.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://buildcalc.co.in/fence-calculator.html">
+  <meta property="og:title" content="Fence Calculator | BuildCalc">
+  <meta property="og:description" content="Calculate fence posts, panels, rails and pickets for your project.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Fence Calculator",
+    "description": "Free fencing calculator for estimating posts, panels, rails and pickets."
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">B</span>
+        <span>BuildCalc</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#calculators">Calculators</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">BuildCalc / Fencing</p>
+        <h1>Fence Calculator</h1>
+        <p>Estimate the posts, panels, rails and pickets needed for your fence.</p>
+      </div>
+    </section>
+
+    <div class="container calc-page-wrap">
+      <p class="breadcrumbs"><a href="index.html">Home</a> / Fence Calculator</p>
+
+      <div class="calc-layout">
+        <section class="calc-panel">
+          <h2>Enter fence dimensions</h2>
+          <p>Use the same unit for all measurements.</p>
+
+          <form id="fence-form">
+            <div class="calc-form-grid">
+              <div class="field">
+                <label for="fence-unit">Measurement unit</label>
+                <select id="fence-unit">
+                  <option value="ft">Feet (ft)</option>
+                  <option value="m">Metres (m)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="fence-length">Total fence length (<span class="fence-unit-label">ft</span>)</label>
+                <input id="fence-length" type="number" min="0.001" step="any" placeholder="e.g. 100" required>
+              </div>
+
+              <div class="field">
+                <label for="post-spacing">Post spacing (<span class="fence-unit-label">ft</span>)</label>
+                <input id="post-spacing" type="number" min="0.001" step="any" value="8" required>
+              </div>
+
+              <div class="field">
+                <label for="fence-height">Fence height (<span class="fence-unit-label">ft</span>)</label>
+                <input id="fence-height" type="number" min="0.001" step="any" placeholder="e.g. 6" required>
+              </div>
+
+              <div class="field">
+                <label for="rails-per-section">Rails per section</label>
+                <input id="rails-per-section" type="number" min="1" max="10" step="1" value="3" required>
+              </div>
+
+              <div class="field">
+                <label for="picket-width">Picket width (<span class="fence-unit-label">ft</span>)</label>
+                <input id="picket-width" type="number" min="0.001" step="any" value="0.5" required>
+              </div>
+
+              <div class="field">
+                <label for="picket-gap">Gap between pickets (<span class="fence-unit-label">ft</span>)</label>
+                <input id="picket-gap" type="number" min="0" step="any" value="0.1" required>
+              </div>
+
+              <div class="field">
+                <label for="fence-waste">Extra material allowance (%)</label>
+                <input id="fence-waste" type="number" min="0" max="100" step="any" value="10" required>
+              </div>
+            </div>
+
+            <div class="calc-actions">
+              <button class="button" type="submit">Calculate fence materials</button>
+              <button class="button button-secondary" type="reset">Reset</button>
+            </div>
+
+            <p id="fence-error" role="alert" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="result-panel" id="fence-results" hidden aria-live="polite">
+          <p class="eyebrow">Your estimate</p>
+          <h2>Fence material requirements</h2>
+
+          <div class="result-main">
+            <span id="fence-posts">0</span>
+            <small>Fence posts required</small>
+          </div>
+
+          <div class="result-list">
+            <div><span>Fence sections / panels</span><strong id="fence-panels">0</strong></div>
+            <div><span>Fence posts including waste</span><strong id="fence-posts-waste">0</strong></div>
+            <div><span>Total rail length</span><strong id="fence-rail-length">0</strong></div>
+            <div><span>Rail pieces including waste</span><strong id="fence-rails">0</strong></div>
+            <div><span>Estimated pickets</span><strong id="fence-pickets">0</strong></div>
+            <div><span>Pickets including waste</span><strong id="fence-pickets-waste">0</strong></div>
+          </div>
+
+          <p class="result-note">This estimate assumes one straight fence run. Corners, gates, end posts, terrain changes and structural requirements can change actual quantities.</p>
+        </section>
+      </div>
+
+      
+<section class="content-panel">
+
+  <h2>Fence Calculator: Complete Guide</h2>
+
+  <p>
+    Building a fence requires planning the fence length, post spacing,
+    rails and pickets. Estimating these materials before construction
+    helps reduce unnecessary purchases and avoid material shortages.
+    The BuildCalc Fence Calculator estimates the basic quantities
+    required for a straight fence run.
+  </p>
+
+  <h3>What Measurements Do You Need?</h3>
+
+  <ul>
+    <li><strong>Total fence length:</strong> The complete length of the fence line.</li>
+    <li><strong>Post spacing:</strong> The planned distance between adjacent fence posts.</li>
+    <li><strong>Fence height:</strong> The vertical height of the fence.</li>
+    <li><strong>Rails per section:</strong> The number of horizontal rails between posts.</li>
+    <li><strong>Picket width:</strong> The width of each vertical picket.</li>
+    <li><strong>Picket gap:</strong> The spacing between adjacent pickets.</li>
+    <li><strong>Waste allowance:</strong> Extra material for cutting and installation variations.</li>
+  </ul>
+
+  <h3>Fence Material Calculation Formulas</h3>
+
+  <p><strong>Number of fence sections:</strong></p>
+  <p>Sections = Round up (Fence length ÷ Post spacing)</p>
+
+  <p><strong>Number of posts:</strong></p>
+  <p>Posts = Number of sections + 1</p>
+
+  <p><strong>Total rail length:</strong></p>
+  <p>Rail length = Fence length × Number of rails per section</p>
+
+  <p><strong>Number of rail pieces:</strong></p>
+  <p>Rail pieces = Sections × Rails per section</p>
+
+  <p><strong>Number of pickets:</strong></p>
+  <p>Pickets = Round up [Fence length ÷ (Picket width + Picket gap)]</p>
+
+  <p><strong>Quantity including waste:</strong></p>
+  <p>Quantity with waste = Round up [Base quantity × (1 + Waste percentage ÷ 100)]</p>
+
+  <p>
+    These formulas provide simplified estimates for a straight fence
+    with evenly spaced posts and consistently spaced pickets.
+  </p>
+
+  <h3>Worked Example: Estimate Materials for a 100 ft Fence</h3>
+
+  <p>Consider the following fence project:</p>
+
+  <ul>
+    <li>Total fence length: 100 feet</li>
+    <li>Post spacing: 8 feet</li>
+    <li>Fence height: 6 feet</li>
+    <li>Rails per section: 3</li>
+    <li>Picket width: 0.5 feet (6 inches)</li>
+    <li>Picket gap: 0.1 feet (1.2 inches)</li>
+    <li>Waste allowance: 10%</li>
+  </ul>
+
+  <p><strong>Step 1: Calculate fence sections</strong></p>
+  <p>100 ÷ 8 = 12.5, rounded up to 13 sections</p>
+
+  <p><strong>Step 2: Calculate posts</strong></p>
+  <p>13 + 1 = 14 posts</p>
+
+  <p><strong>Step 3: Add 10% post allowance</strong></p>
+  <p>14 × 1.10 = 15.4, rounded up to 16 posts</p>
+
+  <p><strong>Step 4: Calculate total rail length</strong></p>
+  <p>100 × 3 = 300 linear feet</p>
+
+  <p><strong>Step 5: Calculate rail pieces</strong></p>
+  <p>13 × 3 = 39 rail pieces</p>
+
+  <p><strong>Step 6: Add waste to rail pieces</strong></p>
+  <p>39 × 1.10 = 42.9, rounded up to 43 pieces</p>
+
+  <p><strong>Step 7: Calculate pickets</strong></p>
+  <p>100 ÷ (0.5 + 0.1) = 166.67, rounded up to 167 pickets</p>
+
+  <p><strong>Step 8: Add waste to pickets</strong></p>
+  <p>167 × 1.10 = 183.7, rounded up to 184 pickets</p>
+
+  <p>
+    This simplified estimate gives 14 base posts, 16 posts including
+    waste, 300 linear feet of rail material, 43 rail pieces including
+    waste and 184 pickets including waste.
+  </p>
+
+  <h3>How Far Apart Should Fence Posts Be?</h3>
+
+  <p>
+    Post spacing depends on fence height, material, wind exposure,
+    soil conditions, post dimensions and the fence manufacturer's
+    instructions. The spacing entered into this calculator is a
+    planning input, not a universal construction recommendation.
+  </p>
+
+  <p>
+    Before installation, verify post spacing, embedment depth,
+    concrete requirements and structural details for your location.
+  </p>
+
+  <h3>Common Fence Calculation Mistakes</h3>
+
+  <ul>
+    <li><strong>Forgetting end posts:</strong> A straight fence with N sections normally needs N + 1 posts.</li>
+    <li><strong>Ignoring gates:</strong> Gates require separate posts, hardware and measurements.</li>
+    <li><strong>Using inconsistent units:</strong> Picket width, gap and fence length must use the same unit.</li>
+    <li><strong>Ignoring corners:</strong> Corner posts and changes in direction may require different arrangements.</li>
+    <li><strong>Forgetting rail lengths:</strong> Actual rail stock lengths and cutting layouts affect purchasing quantities.</li>
+    <li><strong>Ignoring ground conditions:</strong> Slopes and uneven ground can change fence installation requirements.</li>
+  </ul>
+
+  <h3>Frequently Asked Questions</h3>
+
+  <h4>1. How many fence posts do I need?</h4>
+  <p>
+    For a straight fence, divide the total length by the chosen
+    maximum post spacing, round up to get the number of sections,
+    and add one post for the other end.
+  </p>
+
+  <h4>2. How many rails does a fence need?</h4>
+  <p>
+    The number of rails depends on fence height, design, materials
+    and structural requirements. Follow the fence design or
+    manufacturer's instructions.
+  </p>
+
+  <h4>3. How do I calculate fence pickets?</h4>
+  <p>
+    Divide the fence length by the combined width of one picket
+    and its gap, then round up. The actual layout may need
+    adjustment at the ends.
+  </p>
+
+  <h4>4. Does this calculator include gates?</h4>
+  <p>
+    No. Gate openings, gate frames, hinges, latches and additional
+    support posts need separate estimates.
+  </p>
+
+  <h4>5. Can I calculate a fence in metres?</h4>
+  <p>
+    Yes. Select metres and enter all applicable length measurements
+    consistently. Picket width and gap should also use the selected
+    measurement unit.
+  </p>
+
+  <h4>6. Does this calculator work for privacy fences?</h4>
+  <p>
+    It can estimate basic posts, rails and pickets for a straight
+    privacy fence. It does not determine wind-load resistance,
+    structural suitability or the required post foundation.
+  </p>
+
+  <h4>7. How much extra fencing material should I buy?</h4>
+  <p>
+    Extra material depends on fence shape, cuts, material quality
+    and installation conditions. Choose a waste allowance that
+    reflects your project rather than relying on one fixed percentage.
+  </p>
+
+  <h4>8. Does this calculator determine post depth?</h4>
+  <p>
+    No. Post depth depends on soil, frost conditions, fence design,
+    wind exposure and local requirements. Consult a qualified
+    professional or local building guidance.
+  </p>
+
+  <h3>Explore More BuildCalc Tools</h3>
+
+  <ul>
+    <li><a href="deck-material-calculator.html">Deck Material Calculator</a></li>
+    <li><a href="lumber-calculator.html">Lumber Calculator</a></li>
+    <li><a href="concrete-calculator.html">Concrete Calculator</a></li>
+    <li><a href="roof-area-calculator.html">Roof Area Calculator</a></li>
+  </ul>
+
+</section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark">B</span><span>BuildCalc</span></a>
+        <p>Simple, practical calculators for building and home improvement projects.</p>
+      </div>
+      <div>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="current-year">2026</span> BuildCalc. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/fence.js" defer></script>
+</body>
+</html>

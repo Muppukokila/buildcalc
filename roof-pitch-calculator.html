@@ -1,0 +1,516 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Roof Pitch Calculator – Pitch Ratio, Angle & Slope | BuildCalc</title>
+
+  <meta name="description" content="Calculate roof pitch ratio, roof angle in degrees and slope percentage using rise and run measurements. Free, easy-to-use roof pitch calculator.">
+
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://buildcalc.co.in/roof-pitch-calculator.html">
+  <meta name="theme-color" content="#163A63">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Roof Pitch Calculator | BuildCalc">
+  <meta property="og:description" content="Calculate roof pitch ratio, angle and slope percentage with this free calculator.">
+  <meta property="og:url" content="https://buildcalc.co.in/roof-pitch-calculator.html">
+
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script src="js/main.js" defer></script>
+  <script src="js/roof-pitch.js" defer></script>
+  <script src="js/analytics.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Roof Pitch Calculator",
+    "description": "Calculate roof pitch ratio, roof angle and slope percentage.",
+    "url": "https://buildcalc.co.in/roof-pitch-calculator.html"
+  }
+  </script>
+</head>
+
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+
+    <a class="brand" href="index.html">
+      <span class="brand-mark">B</span>
+      <span>
+        Build<span class="brand-accent">Calc</span>
+        <small>CONSTRUCTION CALCULATORS</small>
+      </span>
+    </a>
+
+    <button class="menu-toggle"
+      aria-expanded="false"
+      aria-controls="primary-nav"
+      aria-label="Open navigation">
+      ☰
+    </button>
+
+    <nav class="nav" id="primary-nav">
+      <a href="index.html#calculators">Calculators</a>
+      <a href="index.html#guides">Guides</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+  </div>
+</header>
+
+<main id="main">
+
+<section class="page-hero">
+  <div class="container">
+
+    <div class="breadcrumbs">
+      <a href="index.html">Home</a> /
+      <a href="index.html#calculators">Calculators</a> /
+      Roof Pitch Calculator
+    </div>
+
+    <p class="eyebrow">FREE CONSTRUCTION CALCULATOR</p>
+
+    <h1>Roof Pitch Calculator</h1>
+
+    <p>
+      Calculate roof pitch ratio, roof angle in degrees and
+      slope percentage using your roof's rise and horizontal run.
+    </p>
+
+  </div>
+</section>
+
+<section class="calc-page-wrap">
+  <div class="container">
+
+    <div class="calc-layout">
+
+      <section class="calc-panel">
+        <h2>Enter roof measurements</h2>
+
+        <p class="calc-intro">
+          Enter the vertical rise and horizontal run using
+          the same measurement unit.
+        </p>
+
+        <form id="roof-form">
+
+          <div class="calc-form-grid">
+
+            <div class="field">
+              <label for="rise">Vertical rise</label>
+              <input
+                type="number"
+                id="rise"
+                min="0.000001"
+                step="any"
+                value="6"
+                required>
+            </div>
+
+            <div class="field">
+              <label for="run">Horizontal run</label>
+              <input
+                type="number"
+                id="run"
+                min="0.000001"
+                step="any"
+                value="12"
+                required>
+            </div>
+
+            <div class="field">
+              <label for="unit">Measurement unit</label>
+              <select id="unit">
+                <option value="in">Inches</option>
+                <option value="ft">Feet</option>
+                <option value="cm">Centimetres</option>
+                <option value="m">Metres</option>
+              </select>
+            </div>
+
+          </div>
+
+          <div class="calc-actions">
+            <button class="button button-primary" type="submit">
+              Calculate pitch
+            </button>
+
+            <button class="button button-outline" type="reset">
+              Reset
+            </button>
+          </div>
+
+          <p id="calc-error" class="calc-error"
+             role="alert" aria-live="polite"></p>
+
+        </form>
+      </section>
+
+      <section class="result-panel" aria-live="polite">
+
+        <h2>Your roof pitch result</h2>
+
+        <p id="result-placeholder" class="result-placeholder">
+          Enter your measurements and select Calculate pitch.
+        </p>
+
+        <div id="result-output" hidden>
+
+          <div class="result-main" id="pitch-result"></div>
+          <div class="result-unit">Roof pitch ratio</div>
+
+          <ul class="result-list">
+            <li>
+              <span>Roof angle</span>
+              <strong id="angle-result"></strong>
+            </li>
+
+            <li>
+              <span>Slope percentage</span>
+              <strong id="slope-result"></strong>
+            </li>
+
+            <li>
+              <span>Rise</span>
+              <strong id="rise-result"></strong>
+            </li>
+
+            <li>
+              <span>Horizontal run</span>
+              <strong id="run-result"></strong>
+            </li>
+          </ul>
+
+        </div>
+
+        <p class="calc-disclaimer">
+          This result is a geometric estimate. Verify roof
+          measurements and project requirements before construction.
+        </p>
+
+      </section>
+
+    </div>
+
+    <article class="content-panel">
+
+      <h2>What is roof pitch?</h2>
+
+      <p>
+        Roof pitch describes how steep a roof is. It is commonly
+        expressed as the vertical rise compared with a horizontal
+        run of 12 inches.
+      </p>
+
+      <p>
+        For example, a 6:12 roof pitch rises 6 inches for every
+        12 inches of horizontal distance.
+      </p>
+
+      <h3>How to calculate roof pitch</h3>
+
+      <p>
+        Divide the vertical rise by the horizontal run.
+        Multiply the result by 12 to express the pitch per
+        12 units of horizontal run.
+      </p>
+
+      <h3>Roof pitch formulas</h3>
+
+      <p><strong>Pitch per 12:</strong> (Rise ÷ Run) × 12</p>
+
+      <p><strong>Roof angle:</strong> arctan(Rise ÷ Run)</p>
+
+      <p><strong>Slope percentage:</strong> (Rise ÷ Run) × 100</p>
+
+      <h3>Worked example: 6:12 roof pitch</h3>
+
+      <p>
+        Suppose the vertical rise is 6 inches and the horizontal
+        run is 12 inches.
+      </p>
+
+      <ul>
+        <li>Pitch ratio: 6:12</li>
+        <li>Roof angle: approximately 26.57 degrees</li>
+        <li>Slope: 50%</li>
+      </ul>
+
+      <h3>Important measurement tips</h3>
+
+      <ul>
+        <li>Measure horizontal run, not the sloped rafter length.</li>
+        <li>Use the same unit for rise and run.</li>
+        <li>Use accurate measurements for reliable results.</li>
+        <li>Do not use this calculator as a substitute for structural design.</li>
+      </ul>
+
+    </article>
+
+    <section class="content-panel">
+
+      <h2>Frequently asked questions</h2>
+
+      <details>
+        <summary>What does a 6:12 roof pitch mean?</summary>
+        <p>
+          It means the roof rises 6 units vertically for every
+          12 units of horizontal run.
+        </p>
+      </details>
+
+      <details>
+        <summary>Is roof pitch the same as roof angle?</summary>
+        <p>
+          No. Roof pitch is a ratio, while roof angle is measured
+          in degrees.
+        </p>
+      </details>
+
+      <details>
+        <summary>What is a 45-degree roof pitch?</summary>
+        <p>
+          A 45-degree roof has equal rise and horizontal run.
+          Its pitch ratio is 12:12.
+        </p>
+      </details>
+
+      <details>
+        <summary>Can I calculate roof pitch in metric units?</summary>
+        <p>
+          Yes. Enter rise and run in centimetres or metres.
+          Both measurements must use the same unit.
+        </p>
+      </details>
+
+    </section>
+
+   
+<section class="content-panel">
+
+  <h2>Roof Pitch Calculator: Complete Guide</h2>
+
+  <p>
+    Roof pitch describes how steep a roof is. It compares the vertical
+    rise of a roof with its horizontal run. Builders, roofers and
+    homeowners use roof pitch to understand roof steepness, estimate
+    roof geometry and communicate roof measurements.
+  </p>
+
+  <h3>What Does a 6:12 Roof Pitch Mean?</h3>
+
+  <p>
+    A 6:12 roof pitch means the roof rises 6 inches vertically for
+    every 12 inches of horizontal distance. It does not mean that
+    the sloping roof surface is 12 inches long.
+  </p>
+
+  <p>
+    A larger rise for the same 12-inch run means a steeper roof.
+    For example, a 12:12 roof is steeper than a 4:12 roof.
+  </p>
+
+  <h3>How Is Roof Pitch Calculated?</h3>
+
+  <p>BuildCalc calculates roof pitch using three measurements:</p>
+
+  <ul>
+    <li>Rise: vertical height gained by the roof.</li>
+    <li>Run: horizontal distance covered.</li>
+    <li>Pitch ratio: rise compared with a standard 12-unit run.</li>
+  </ul>
+
+  <p><strong>Roof pitch ratio:</strong></p>
+  <p>Pitch = (Rise ÷ Run) × 12</p>
+
+  <p><strong>Roof angle:</strong></p>
+  <p>Angle = arctan(Rise ÷ Run) × 180 ÷ π</p>
+
+  <p><strong>Slope percentage:</strong></p>
+  <p>Slope = (Rise ÷ Run) × 100</p>
+
+  <p>
+    Rise and run must use the same measurement unit. The calculator
+    supports inches, feet, centimetres and metres.
+  </p>
+
+  <h3>Worked Example: Calculate a 6:12 Roof Pitch</h3>
+
+  <p>Suppose your roof has these measurements:</p>
+
+  <ul>
+    <li>Vertical rise: 6 inches</li>
+    <li>Horizontal run: 12 inches</li>
+  </ul>
+
+  <p><strong>Step 1: Calculate the pitch ratio</strong></p>
+  <p>(6 ÷ 12) × 12 = 6</p>
+  <p>The roof pitch is 6:12.</p>
+
+  <p><strong>Step 2: Calculate the roof angle</strong></p>
+  <p>arctan(6 ÷ 12) = approximately 26.57°</p>
+
+  <p><strong>Step 3: Calculate the slope percentage</strong></p>
+  <p>(6 ÷ 12) × 100 = 50%</p>
+
+  <p>
+    Therefore, a roof with a 6-inch rise and 12-inch run has a
+    6:12 pitch, an angle of approximately 26.57 degrees and
+    a slope of 50%.
+  </p>
+
+  <h3>Common Roof Pitch Examples</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Pitch</th>
+        <th>Angle (approx.)</th>
+        <th>Slope</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>2:12</td><td>9.46°</td><td>16.67%</td></tr>
+      <tr><td>3:12</td><td>14.04°</td><td>25%</td></tr>
+      <tr><td>4:12</td><td>18.43°</td><td>33.33%</td></tr>
+      <tr><td>5:12</td><td>22.62°</td><td>41.67%</td></tr>
+      <tr><td>6:12</td><td>26.57°</td><td>50%</td></tr>
+      <tr><td>8:12</td><td>33.69°</td><td>66.67%</td></tr>
+      <tr><td>10:12</td><td>39.81°</td><td>83.33%</td></tr>
+      <tr><td>12:12</td><td>45°</td><td>100%</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Practical Tips for Measuring Roof Pitch</h3>
+
+  <ul>
+    <li>Measure vertical rise and horizontal run, not the sloping roof length.</li>
+    <li>Use the same unit for both measurements.</li>
+    <li>Measure carefully and avoid estimating from a photograph.</li>
+    <li>For an existing roof, use a suitable measuring method from a safe location.</li>
+    <li>Check roofing material requirements and local building regulations before construction.</li>
+  </ul>
+
+  <h3>Common Roof Pitch Calculation Mistakes</h3>
+
+  <ul>
+    <li><strong>Mixing units:</strong> Do not divide a rise in inches by a run in feet without converting them first.</li>
+    <li><strong>Confusing run and slope length:</strong> Run is the horizontal distance, not the diagonal roof length.</li>
+    <li><strong>Confusing angle and pitch:</strong> A 6:12 pitch is not a 6-degree angle.</li>
+    <li><strong>Ignoring roof design:</strong> Different roof sections may have different pitches.</li>
+  </ul>
+
+  <h3>Frequently Asked Questions</h3>
+
+  <h4>1. What is the most common roof pitch?</h4>
+  <p>
+    Roof pitches vary by region, building design and roofing material.
+    Pitches such as 4:12, 5:12 and 6:12 are commonly encountered in
+    residential construction, but there is no single pitch suitable
+    for every building.
+  </p>
+
+  <h4>2. Is a 6:12 roof pitch steep?</h4>
+  <p>
+    A 6:12 roof rises 6 inches for every 12 inches of horizontal run.
+    Its angle is approximately 26.57 degrees. Whether it is considered
+    steep depends on the roofing system, construction requirements
+    and local terminology.
+  </p>
+
+  <h4>3. How do I convert roof pitch into degrees?</h4>
+  <p>
+    Divide the rise by the horizontal run and calculate the inverse
+    tangent. For example, a 6:12 pitch has an angle of approximately
+    26.57 degrees.
+  </p>
+
+  <h4>4. Can I calculate roof pitch in metres?</h4>
+  <p>
+    Yes. Use the same unit for rise and run. The ratio and resulting
+    angle are the same whether you measure in metres, centimetres,
+    feet or inches.
+  </p>
+
+  <h4>5. Does roof pitch affect roof material requirements?</h4>
+  <p>
+    Yes. A steeper roof generally has more surface area than its
+    horizontal footprint. Roof pitch can also affect which roofing
+    materials and installation methods are suitable.
+  </p>
+
+  <h4>6. Is this calculator a structural design tool?</h4>
+  <p>
+    No. It calculates roof geometry only. It does not determine
+    structural strength, load capacity, drainage compliance or
+    suitability of roofing materials. Consult a qualified
+    professional for those decisions.
+  </p>
+
+  <h3>Explore More BuildCalc Tools</h3>
+
+  <ul>
+    <li><a href="roof-area-calculator.html">Roof Area Calculator</a></li>
+    <li><a href="lumber-calculator.html">Lumber Calculator</a></li>
+    <li><a href="concrete-calculator.html">Concrete Calculator</a></li>
+    <li><a href="deck-material-calculator.html">Deck Material Calculator</a></li>
+  </ul>
+
+</section>
+
+
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-main">
+
+    <div class="footer-brand">
+      <a class="brand brand-light" href="index.html">
+        <span class="brand-mark">B</span>
+        <span>
+          Build<span class="brand-accent">Calc</span>
+          <small>CONSTRUCTION CALCULATORS</small>
+        </span>
+      </a>
+
+      <p>Practical tools for clearer construction planning.</p>
+    </div>
+
+    <div>
+      <h3>BuildCalc</h3>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+
+    <div>
+      <h3>Policies</h3>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="disclaimer.html">Disclaimer</a>
+    </div>
+
+  </div>
+
+  <div class="container footer-bottom">
+    <span>© 2026 BuildCalc. All rights reserved.</span>
+    <span>Estimates are for general planning purposes.</span>
+  </div>
+</footer>
+
+</body>
+</html>

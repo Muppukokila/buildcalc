@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <title>Flooring Calculator – Tiles, Planks & Boxes | BuildCalc</title>
+  <meta name="description" content="Calculate floor area, the number of tiles or flooring planks, and estimated boxes with this free flooring calculator.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://buildcalc.co.in/flooring-calculator.html">
+  <meta property="og:title" content="Flooring Calculator | BuildCalc">
+  <meta property="og:description" content="Estimate tiles, planks and flooring boxes for your room.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Flooring Calculator",
+    "description": "Free flooring calculator for estimating tiles, planks and boxes."
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">B</span>
+        <span>BuildCalc</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#calculators">Calculators</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">BuildCalc / Flooring</p>
+        <h1>Flooring Calculator</h1>
+        <p>Estimate how many tiles, planks or flooring boxes you need for your room.</p>
+      </div>
+    </section>
+
+    <div class="container calc-page-wrap">
+      <p class="breadcrumbs"><a href="index.html">Home</a> / Flooring Calculator</p>
+
+      <div class="calc-layout">
+        <section class="calc-panel">
+          <h2>Enter room and flooring dimensions</h2>
+          <p>Use the same unit for all measurements.</p>
+
+          <form id="flooring-form">
+            <div class="calc-form-grid">
+              <div class="field">
+                <label for="floor-unit">Measurement unit</label>
+                <select id="floor-unit">
+                  <option value="ft">Feet (ft)</option>
+                  <option value="m">Metres (m)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="room-length">Room length (<span class="floor-unit-label">ft</span>)</label>
+                <input id="room-length" type="number" min="0.001" step="any" placeholder="e.g. 15" required>
+              </div>
+
+              <div class="field">
+                <label for="room-width">Room width (<span class="floor-unit-label">ft</span>)</label>
+                <input id="room-width" type="number" min="0.001" step="any" placeholder="e.g. 12" required>
+              </div>
+
+              <div class="field">
+                <label for="tile-length">Tile / plank length (<span class="floor-unit-label">ft</span>)</label>
+                <input id="tile-length" type="number" min="0.001" step="any" placeholder="e.g. 2" required>
+              </div>
+
+              <div class="field">
+                <label for="tile-width">Tile / plank width (<span class="floor-unit-label">ft</span>)</label>
+                <input id="tile-width" type="number" min="0.001" step="any" placeholder="e.g. 2" required>
+              </div>
+
+              <div class="field">
+                <label for="tiles-per-box">Tiles / planks per box</label>
+                <input id="tiles-per-box" type="number" min="1" step="1" value="4" required>
+              </div>
+
+              <div class="field">
+                <label for="floor-waste">Extra material for waste (%)</label>
+                <input id="floor-waste" type="number" min="0" max="100" step="any" value="10" required>
+              </div>
+            </div>
+
+            <div class="calc-actions">
+              <button class="button" type="submit">Calculate flooring</button>
+              <button class="button button-secondary" type="reset">Reset</button>
+            </div>
+
+            <p id="flooring-error" role="alert" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="result-panel" id="flooring-results" hidden aria-live="polite">
+          <p class="eyebrow">Your estimate</p>
+          <h2>Flooring requirements</h2>
+
+          <div class="result-main">
+            <span id="floor-area">0</span>
+            <small>Floor area (<span id="floor-area-unit">sq ft</span>)</small>
+          </div>
+
+          <div class="result-list">
+            <div><span>Area of one tile / plank</span><strong id="single-tile-area">0</strong></div>
+            <div><span>Tiles / planks without waste</span><strong id="floor-tile-count">0</strong></div>
+            <div><span>Tiles / planks including waste</span><strong id="floor-tile-waste">0</strong></div>
+            <div><span>Estimated boxes required</span><strong id="floor-box-count">0</strong></div>
+            <div><span>Total coverage including waste</span><strong id="floor-coverage">0</strong></div>
+          </div>
+
+          <p class="result-note">The estimate assumes rectangular flooring pieces and a rectangular room. Actual requirements can vary with layout, cuts, patterns, breakage and product packaging.</p>
+        </section>
+      </div>
+
+      
+<section class="content-panel">
+
+  <h2>Flooring Calculator: Complete Guide</h2>
+
+  <p>
+    Planning a flooring project starts with measuring the room and estimating
+    how many tiles, planks or flooring packages you need. The BuildCalc
+    Flooring Calculator helps estimate floor area, individual pieces,
+    package quantities and extra material.
+  </p>
+
+  <h3>What Measurements Do You Need?</h3>
+
+  <ul>
+    <li><strong>Room length:</strong> The length of the floor area.</li>
+    <li><strong>Room width:</strong> The width of the floor area.</li>
+    <li><strong>Tile or plank length:</strong> The length of one flooring piece.</li>
+    <li><strong>Tile or plank width:</strong> The width of one flooring piece.</li>
+    <li><strong>Pieces per box:</strong> Number of tiles or planks in one package.</li>
+    <li><strong>Waste allowance:</strong> Extra material for cutting and replacements.</li>
+  </ul>
+
+  <h3>Flooring Calculation Formulas</h3>
+
+  <p><strong>Room area:</strong></p>
+  <p>Room area = Room length × Room width</p>
+
+  <p><strong>Area of one tile or plank:</strong></p>
+  <p>Piece area = Piece length × Piece width</p>
+
+  <p><strong>Pieces before waste:</strong></p>
+  <p>Pieces = Room area ÷ Piece area</p>
+
+  <p><strong>Pieces including waste:</strong></p>
+  <p>Pieces with waste = Round up [Pieces × (1 + Waste percentage ÷ 100)]</p>
+
+  <p><strong>Number of boxes:</strong></p>
+  <p>Boxes = Round up (Pieces with waste ÷ Pieces per box)</p>
+
+  <p>
+    Use the same measurement unit for the room dimensions and flooring
+    dimensions. The calculator supports feet and metres.
+  </p>
+
+  <h3>Worked Example: Flooring a 15 × 12 ft Room</h3>
+
+  <p>Suppose your project uses these measurements:</p>
+
+  <ul>
+    <li>Room length: 15 feet</li>
+    <li>Room width: 12 feet</li>
+    <li>Tile length: 2 feet</li>
+    <li>Tile width: 2 feet</li>
+    <li>Tiles per box: 4</li>
+    <li>Waste allowance: 10%</li>
+  </ul>
+
+  <p><strong>Step 1: Calculate room area</strong></p>
+  <p>15 × 12 = 180 sq ft</p>
+
+  <p><strong>Step 2: Calculate one tile's area</strong></p>
+  <p>2 × 2 = 4 sq ft</p>
+
+  <p><strong>Step 3: Calculate the number of tiles</strong></p>
+  <p>180 ÷ 4 = 45 tiles</p>
+
+  <p><strong>Step 4: Add 10% waste</strong></p>
+  <p>45 × 1.10 = 49.5, rounded up to 50 tiles</p>
+
+  <p><strong>Step 5: Calculate the number of boxes</strong></p>
+  <p>50 ÷ 4 = 12.5, rounded up to 13 boxes</p>
+
+  <p>
+    Therefore, the estimated purchase is 50 tiles or 13 boxes.
+    The 13 boxes contain 52 tiles, giving you two additional tiles
+    beyond the calculated 50-piece requirement.
+  </p>
+
+  <h3>How Much Extra Flooring Should You Buy?</h3>
+
+  <p>
+    The required waste allowance depends on the room shape, installation
+    pattern, flooring material and number of cuts. Straight layouts in
+    rectangular rooms may need less extra material than diagonal,
+    herringbone or complex layouts.
+  </p>
+
+  <p>
+    Check the manufacturer's packaging information and ask your installer
+    to review the cutting layout before ordering.
+  </p>
+
+  <h3>Common Flooring Calculation Mistakes</h3>
+
+  <ul>
+    <li><strong>Forgetting to measure the full room:</strong> Include all floor areas that will receive the new material.</li>
+    <li><strong>Mixing measurement units:</strong> Convert dimensions before calculating area.</li>
+    <li><strong>Ignoring cutting waste:</strong> Edge cuts and damaged pieces can increase material requirements.</li>
+    <li><strong>Confusing pieces with boxes:</strong> Always check how many pieces are supplied in each package.</li>
+    <li><strong>Ignoring package coverage:</strong> Some products are sold by coverage area rather than individual piece count.</li>
+    <li><strong>Forgetting extra replacement pieces:</strong> Keeping spare flooring can help with future repairs.</li>
+  </ul>
+
+  <h3>Frequently Asked Questions</h3>
+
+  <h4>1. How do I calculate flooring square footage?</h4>
+  <p>
+    Multiply the room length by its width when both measurements
+    are in feet. The result is the floor area in square feet.
+  </p>
+
+  <h4>2. How many tiles do I need for a room?</h4>
+  <p>
+    Divide the room area by the area of one tile, then round up
+    to the next whole tile. Add an appropriate waste allowance
+    before purchasing.
+  </p>
+
+  <h4>3. How many boxes of flooring should I buy?</h4>
+  <p>
+    Divide the required number of flooring pieces by the number
+    of pieces in each box and round up to a whole box.
+  </p>
+
+  <h4>4. How much extra flooring should I purchase?</h4>
+  <p>
+    The amount depends on the material, installation pattern,
+    room shape and cutting requirements. A 10% allowance is
+    commonly used as an example, but it is not suitable for
+    every project.
+  </p>
+
+  <h4>5. Can I use this calculator for laminate and vinyl flooring?</h4>
+  <p>
+    Yes. You can use it for tiles, laminate planks, vinyl planks
+    and other rectangular flooring pieces by entering their
+    dimensions and package quantities.
+  </p>
+
+  <h4>6. Does this calculator account for doors and cabinets?</h4>
+  <p>
+    No. Enter the actual floor area that will receive flooring.
+    Areas that will not be covered should be excluded from
+    your room measurements.
+  </p>
+
+  <h4>7. Can I use metres instead of feet?</h4>
+  <p>
+    Yes. Select metres and enter all room and tile dimensions
+    in metres. The calculator will calculate the area in
+    square metres.
+  </p>
+
+  <h4>8. Does the calculator determine the installation pattern?</h4>
+  <p>
+    No. It estimates material quantities using piece area.
+    Actual layouts, staggered joints, edge cuts and pattern
+    requirements may change the final quantity.
+  </p>
+
+  <h3>Explore More BuildCalc Tools</h3>
+
+  <ul>
+    <li><a href="paint-calculator.html">Paint Calculator</a></li>
+    <li><a href="concrete-calculator.html">Concrete Calculator</a></li>
+    <li><a href="deck-material-calculator.html">Deck Material Calculator</a></li>
+    <li><a href="lumber-calculator.html">Lumber Calculator</a></li>
+  </ul>
+
+</section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark">B</span><span>BuildCalc</span></a>
+        <p>Simple, practical calculators for building and home improvement projects.</p>
+      </div>
+      <div>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="current-year">2026</span> BuildCalc. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/flooring.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <title>Concrete Calculator – Slabs, Footings & Volume | BuildCalc</title>
+  <meta name="description" content="Calculate how much concrete you need for slabs, floors and rectangular footings. Estimate concrete volume in cubic feet, cubic yards and cubic metres.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://buildcalc.co.in/concrete-calculator.html">
+  <link rel="canonical" href="https://buildcalc.co.in/concrete-calculator.html">
+  <meta property="og:title" content="Concrete Calculator | BuildCalc">
+  <meta property="og:description" content="Estimate concrete volume for slabs and rectangular footings.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Concrete Calculator",
+    "description": "Free concrete volume calculator for slabs and rectangular footings."
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">B</span>
+        <span>BuildCalc</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#calculators">Calculators</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">BuildCalc / Concrete</p>
+        <h1>Concrete Calculator</h1>
+        <p>Calculate the concrete volume required for slabs and rectangular footings.</p>
+      </div>
+    </section>
+
+    <div class="container calc-page-wrap">
+      <p class="breadcrumbs"><a href="index.html">Home</a> / Concrete Calculator</p>
+
+      <div class="calc-layout">
+        <section class="calc-panel">
+          <h2>Enter project dimensions</h2>
+          <p>Choose a project shape and enter its measurements.</p>
+
+          <form id="concrete-form">
+            <div class="calc-form-grid">
+              <div class="field">
+                <label for="concrete-shape">Project type</label>
+                <select id="concrete-shape">
+                  <option value="slab">Slab / Floor</option>
+                  <option value="footing">Rectangular footing / Pad</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="concrete-unit">Measurement unit</label>
+                <select id="concrete-unit">
+                  <option value="ft">Feet (ft)</option>
+                  <option value="m">Metres (m)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="concrete-length">Length (<span class="concrete-unit-label">ft</span>)</label>
+                <input id="concrete-length" type="number" min="0.001" step="any" placeholder="e.g. 20" required>
+              </div>
+
+              <div class="field">
+                <label for="concrete-width">Width (<span class="concrete-unit-label">ft</span>)</label>
+                <input id="concrete-width" type="number" min="0.001" step="any" placeholder="e.g. 12" required>
+              </div>
+
+              <div class="field">
+                <label for="concrete-depth">Thickness / Depth</label>
+                <input
+                  id="concrete-depth"
+                  type="number"
+                  min="0.001"
+                  step="any"
+                  placeholder="e.g. 6"
+                  required
+                >
+              </div>
+
+              <div class="field">
+                <label for="concrete-depth-unit">Thickness unit</label>
+                <select id="concrete-depth-unit">
+                  <option value="in" selected>Inches (in)</option>
+                  <option value="ft">Feet (ft)</option>
+                  <option value="cm">Centimetres (cm)</option>
+                  <option value="m">Metres (m)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="concrete-price">Concrete price per m³ (optional)</label>
+                <input id="concrete-price" type="number" min="0" step="any" placeholder="e.g. 5000">
+              </div>
+
+              <div class="field">
+                  <label for="concrete-currency">Currency</label>
+                  <select id="concrete-currency">
+                    <option value="INR" selected>INR (₹)</option>
+                    <option value="USD">USD ($)</option>
+                    <option value="GBP">GBP (£)</option>
+                    <option value="EUR">EUR (€)</option>
+                    <option value="CAD">CAD ($)</option>
+                    <option value="AUD">AUD ($)</option>
+                  </select>
+                </div>
+
+              <div class="field">
+                  <label for="concrete-truck-capacity">Truck capacity (m³)</label>
+                  <input id="concrete-truck-capacity" type="number" min="0.001" step="any" value="8" required>
+              </div>
+              <div class="field">
+                <label for="concrete-waste">Extra concrete for waste (%)</label>
+                <input id="concrete-waste" type="number" min="0" max="100" step="any" value="10" required>
+              </div>
+            </div>
+            <div class="calc-actions">
+              <button class="button" type="submit">Calculate concrete</button>
+              <button class="button button-secondary" type="reset">Reset</button>
+            </div>
+
+            <p id="concrete-error" role="alert" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="result-panel" id="concrete-results" hidden aria-live="polite">
+          <p class="eyebrow">Your estimate</p>
+          <h2>Concrete required</h2>
+
+          <div class="result-main">
+            <span id="concrete-volume-m3">0</span>
+            <small>Cubic metres (m³)</small>
+          </div>
+
+          <div class="result-list">
+            <div><span>Volume in cubic feet</span><strong id="concrete-volume-ft3">0</strong></div>
+            <div><span>Volume in cubic yards</span><strong id="concrete-volume-yd3">0</strong></div>
+            <div><span>Volume including waste</span><strong id="concrete-waste-m3">0</strong></div>
+            <div><span>Waste-adjusted cubic yards</span><strong id="concrete-waste-yd3">0</strong></div>
+            <div><span>Estimated concrete cost</span><strong id="concrete-cost">Enter a price above</strong></div>
+            <div><span>Estimated truckloads</span><strong id="concrete-trucks">0</strong></div>
+          </div>
+          <div class="calc-actions"><button class="button button-secondary" type="button" id="concrete-copy">Copy estimate</button></div>
+
+<p id="concrete-copy-status" role="status" aria-live="polite"></p>
+          <p class="result-note">Order quantities should be checked against actual site measurements, ground conditions, formwork and supplier requirements.</p>
+        </section>
+      </div>
+
+      
+<section class="content-panel">
+
+  <h2>Concrete Calculator: Complete Guide</h2>
+
+  <p>
+    Concrete is widely used for slabs, foundations, footings, driveways,
+    patios and other construction projects. Before ordering concrete,
+    you need to estimate the volume required for your project.
+    The BuildCalc Concrete Calculator helps estimate concrete quantities
+    in cubic metres, cubic feet and cubic yards.
+  </p>
+
+  <h3>What Measurements Do You Need?</h3>
+
+  <ul>
+    <li><strong>Length:</strong> The length of the concrete area.</li>
+    <li><strong>Width:</strong> The width of the area.</li>
+    <li><strong>Depth:</strong> The required concrete thickness.</li>
+    <li><strong>Waste allowance:</strong> Extra concrete for variations and placement losses.</li>
+  </ul>
+
+  <h3>Concrete Volume Formula</h3>
+
+  <p>For a rectangular slab or footing:</p>
+
+  <p><strong>Volume = Length × Width × Depth</strong></p>
+
+  <p>
+    All three measurements must use the same unit. If measurements
+    are entered in metres, the result is in cubic metres. If they
+    are entered in feet, the result is initially in cubic feet.
+  </p>
+
+  <h3>Concrete Unit Conversions</h3>
+
+  <ul>
+    <li>1 cubic metre = approximately 35.3147 cubic feet.</li>
+    <li>1 cubic metre = approximately 1.30795 cubic yards.</li>
+    <li>1 cubic yard = 27 cubic feet.</li>
+  </ul>
+
+  <h3>Worked Example: Concrete for a 20 × 12 ft Slab</h3>
+
+  <p>Suppose your slab has these dimensions:</p>
+
+  <ul>
+    <li>Length: 20 feet</li>
+    <li>Width: 12 feet</li>
+    <li>Depth: 0.5 feet (6 inches)</li>
+    <li>Waste allowance: 10%</li>
+  </ul>
+
+  <p><strong>Step 1: Calculate the volume</strong></p>
+  <p>20 × 12 × 0.5 = 120 cubic feet</p>
+
+  <p><strong>Step 2: Convert to cubic metres</strong></p>
+  <p>120 ÷ 35.3147 = approximately 3.40 m³</p>
+
+  <p><strong>Step 3: Convert to cubic yards</strong></p>
+  <p>120 ÷ 27 = approximately 4.44 yd³</p>
+
+  <p><strong>Step 4: Add 10% waste</strong></p>
+  <p>120 × 1.10 = 132 cubic feet</p>
+  <p>132 ÷ 35.3147 = approximately 3.74 m³</p>
+  <p>132 ÷ 27 = approximately 4.89 yd³</p>
+
+  <p>
+    Therefore, the estimated concrete requirement is 120 cubic feet
+    before waste or approximately 132 cubic feet after adding 10%
+    extra material.
+  </p>
+
+  <h3>How Much Extra Concrete Should You Order?</h3>
+
+  <p>
+    The amount of extra concrete depends on the accuracy of your
+    measurements, ground conditions, formwork, placement method and
+    project complexity. A waste allowance is an estimate, not a
+    guarantee that the ordered quantity will be sufficient.
+  </p>
+
+  <p>
+    For an actual pour, verify dimensions and discuss ordering quantities
+    with your concrete supplier or construction professional.
+  </p>
+
+  <h3>Common Concrete Calculation Mistakes</h3>
+
+  <ul>
+    <li><strong>Mixing units:</strong> Convert all dimensions to the same unit before multiplying.</li>
+    <li><strong>Forgetting depth:</strong> Concrete volume requires three dimensions, not just length and width.</li>
+    <li><strong>Confusing area with volume:</strong> Square feet measure area; cubic feet measure volume.</li>
+    <li><strong>Ignoring uneven ground:</strong> Actual concrete requirements can increase if the base is not level.</li>
+    <li><strong>Using an unsuitable waste allowance:</strong> Consider the actual project conditions.</li>
+  </ul>
+
+  <h3>Frequently Asked Questions</h3>
+
+  <h4>1. How do I calculate concrete for a slab?</h4>
+  <p>
+    Multiply the slab length by its width and thickness. Make sure
+    all dimensions use the same unit to obtain the correct volume.
+  </p>
+
+  <h4>2. How many cubic feet are in one cubic yard?</h4>
+  <p>
+    One cubic yard contains 27 cubic feet because one yard equals
+    three feet and 3 × 3 × 3 = 27.
+  </p>
+
+  <h4>3. How many cubic feet are in one cubic metre?</h4>
+  <p>
+    One cubic metre is approximately 35.3147 cubic feet.
+  </p>
+
+  <h4>4. How much concrete do I need for a 10 × 10 slab?</h4>
+  <p>
+    The required volume depends on slab thickness. For example,
+    a 10 ft × 10 ft slab with a 4-inch thickness needs approximately
+    33.33 cubic feet of concrete before waste.
+  </p>
+
+  <h4>5. Should I include extra concrete?</h4>
+  <p>
+    Usually, it is sensible to account for measurement variations,
+    placement losses and uneven surfaces. The appropriate allowance
+    depends on the project.
+  </p>
+
+  <h4>6. Can this calculator estimate concrete for footings?</h4>
+  <p>
+    It can estimate the volume of a rectangular footing using
+    length, width and depth. Complex or irregular footing shapes
+    require separate calculations.
+  </p>
+
+  <h4>7. Does this calculator calculate cement bags?</h4>
+  <p>
+    No. It calculates concrete volume. Cement bag requirements depend
+    on the concrete mix design, cement content and bag size.
+  </p>
+
+  <h4>8. Is this calculator suitable for structural design?</h4>
+  <p>
+    No. It estimates volume only. It does not determine concrete
+    strength, reinforcement, mix proportions, foundation design
+    or structural safety.
+  </p>
+
+  <h3>Explore More BuildCalc Tools</h3>
+
+  <ul>
+    <li><a href="flooring-calculator.html">Flooring Calculator</a></li>
+    <li><a href="roof-area-calculator.html">Roof Area Calculator</a></li>
+    <li><a href="deck-material-calculator.html">Deck Material Calculator</a></li>
+    <li><a href="lumber-calculator.html">Lumber Calculator</a></li>
+  </ul>
+
+</section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark">B</span><span>BuildCalc</span></a>
+        <p>Simple, practical calculators for building and home improvement projects.</p>
+      </div>
+      <div>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="current-year">2026</span> BuildCalc. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/concrete.js" defer></script>
+</body>
+</html>
