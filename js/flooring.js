@@ -98,6 +98,13 @@ if (flooringForm) {
       `${totalCoverage.toFixed(2)} ${areaUnit}`;
 
     results.hidden = false;
+
+    // Track successful calculator usage in GA4.
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "calculator_used", {
+        calculator_name: "Flooring Calculator"
+      });
+    }
   });
 
   flooringForm.addEventListener("reset", function () {

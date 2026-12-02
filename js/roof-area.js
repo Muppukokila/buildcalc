@@ -84,6 +84,13 @@ if (roofAreaForm) {
     document.getElementById("packages").textContent = packageCount;
 
     results.hidden = false;
+
+    // Track successful calculator usage in GA4.
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "calculator_used", {
+        calculator_name: "Roof Area Calculator"
+      });
+    }
   });
 
   roofAreaForm.addEventListener("reset", function () {

@@ -168,6 +168,13 @@ if (concreteForm) {
     ].join("\n");
 
     results.hidden = false;
+
+    // Track successful calculator usage in GA4.
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "calculator_used", {
+        calculator_name: "Concrete Calculator"
+      });
+    }
   });
 
   // Copy estimate.

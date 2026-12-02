@@ -159,6 +159,13 @@ document.addEventListener("DOMContentLoaded", function () {
       paintPurchased.toFixed(2) + " L";
 
     results.hidden = false;
+
+    // Track successful calculator usage in GA4.
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "calculator_used", {
+        calculator_name: "Paint Calculator"
+      });
+    }
   });
 
   paintForm.addEventListener("reset", function () {

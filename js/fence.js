@@ -100,6 +100,13 @@ if (fenceForm) {
       picketsWithWaste.toLocaleString();
 
     results.hidden = false;
+
+    // Track successful calculator usage in GA4.
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "calculator_used", {
+        calculator_name: "Fence Calculator"
+      });
+    }
   });
 
   fenceForm.addEventListener("reset", function () {

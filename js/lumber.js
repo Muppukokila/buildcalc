@@ -93,6 +93,13 @@ if (lumberForm) {
     document.getElementById("totalCost").textContent = totalCost;
 
     results.hidden = false;
+
+    // Track successful calculator usage in GA4.
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "calculator_used", {
+        calculator_name: "Lumber Calculator"
+      });
+    }
   });
 
   lumberForm.addEventListener("reset", function () {
