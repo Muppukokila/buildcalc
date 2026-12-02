@@ -447,3 +447,41 @@ footer.site-footer {
     flex-wrap: wrap;
   }
 }
+
+/* BuildCalc clickable guide links */
+.guide-list strong a {
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.guide-list strong a:hover {
+  color: var(--blue);
+  text-decoration: underline;
+}
+
+.guide-list strong a:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
+
+/* Article calculator button: always visible */
+.article-content a.button,
+.article-layout a.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #163A63;
+  color: #ffffff;
+  border: 1px solid #163A63;
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.article-content a.button:hover,
+.article-layout a.button:hover {
+  background-color: #2457A7;
+  color: #ffffff;
+}
