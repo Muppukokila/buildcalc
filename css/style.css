@@ -485,3 +485,23 @@ footer.site-footer {
   background-color: #2457A7;
   color: #ffffff;
 }
+
+
+/* Images inside construction guides */
+.article-image {
+  margin: 1.5rem 0 2rem;
+}
+
+.article-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.article-image figcaption {
+  margin-top: 0.5rem;
+  color: #64748b;
+  font-size: 0.9rem;
+  text-align: center;
+}
