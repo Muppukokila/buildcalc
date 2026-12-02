@@ -1,12 +1,12 @@
 /*
   BuildCalc Google Analytics 4 setup.
   1) Create a GA4 property and a Web data stream.
-  2) Replace G-XXXXXXXXXX below with your real Measurement ID.
+  2) Replace G-BYE0GBH7RL below with your real Measurement ID.
   3) Analytics loads only after a visitor chooses "Allow analytics".
   4) Test the live site in GA4 Realtime after deployment.
 */
 (() => {
-  const GA_MEASUREMENT_ID = "G-XXXXXXXXXX"; // REPLACE with your real GA4 ID
+  const GA_MEASUREMENT_ID = "G-BYE0GBH7RL"; // REPLACE with your real GA4 ID
   const CONSENT_KEY = "buildcalc_analytics_consent";
   const banner = document.getElementById("consent-banner");
 
