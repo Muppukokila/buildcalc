@@ -9,6 +9,7 @@
   let originalUrl = null;
   let resultUrl = null;
   let sourceBitmap = null;
+  let imageLoadToken = 0;
 
   function closeBitmap() {
     if (sourceBitmap && typeof sourceBitmap.close === 'function') sourceBitmap.close();
@@ -28,6 +29,7 @@
   document.querySelectorAll('.preset').forEach((button) => button.addEventListener('click', () => setTarget(button.dataset.kb)));
   const pageTarget = Number(document.body.dataset.targetKb);
   if (Number.isFinite(pageTarget) && pageTarget >= 5 && pageTarget <= 2048) setTarget(pageTarget);
+  else setTarget(Number(target.value) || 50);
   document.querySelectorAll('[data-preset-link]').forEach((link) => link.addEventListener('click', () => setTarget(link.dataset.presetLink)));
   target.addEventListener('input', () => document.querySelectorAll('.preset').forEach((b) => {
     const active = Number(b.dataset.kb) === Number(target.value);
@@ -39,6 +41,7 @@
   function bytesLabel(bytes) { return `${(bytes / 1024).toFixed(2)} KB (${bytes.toLocaleString()} bytes)`; }
 
   input.addEventListener('change', async () => {
+    const loadToken = ++imageLoadToken;
     sourceFile = input.files && input.files[0] ? input.files[0] : null;
     cleanupUrl(originalUrl); cleanupUrl(resultUrl); originalUrl = null; resultUrl = null; closeBitmap();
     results.hidden = true;
@@ -53,7 +56,9 @@
       status.textContent = 'This file is larger than the 20MB input limit.'; sourceFile = null; input.value = ''; $('fileInfo').textContent = 'File exceeds the 20MB limit.'; resizeButton.disabled = true; return;
     }
     try {
-      sourceBitmap = await createImageBitmap(sourceFile);
+      const decodedBitmap = await createImageBitmap(sourceFile);
+      if (loadToken !== imageLoadToken) { decodedBitmap.close(); return; }
+      sourceBitmap = decodedBitmap;
       if (sourceBitmap.width * sourceBitmap.height > 40000000) {
         closeBitmap(); sourceFile = null; $('fileInfo').textContent = 'Image dimensions are too large to process safely in this browser.';
         status.textContent = 'Choose an image with 40 megapixels or fewer.'; resizeButton.disabled = true; return;
@@ -66,6 +71,7 @@
       resizeButton.disabled = false;
       status.textContent = 'Image ready. Choose a target size and resize.';
     } catch (error) {
+      if (loadToken !== imageLoadToken) return;
       status.textContent = 'The image could not be opened. Try another file.';
       sourceFile = null; closeBitmap(); $('fileInfo').textContent = 'The image could not be opened.'; resizeButton.disabled = true;
     }
@@ -87,6 +93,7 @@
       }
     }
     if (width > 12000 || height > 12000 || width < 1 || height < 1) throw new Error('Enter valid dimensions between 1 and 12,000 pixels.');
+    if (width * height > 40000000) throw new Error('The output is larger than 40 megapixels. Reduce the width or height and try again.');
     if (width * height > 40000000) throw new Error('Choose output dimensions totaling 40 megapixels or fewer.');
     return { width, height };
   }
@@ -133,6 +140,7 @@
     const mime = $('outputFormat').value;
     const maxBytes = Math.floor(kb * 1024);
     resizeButton.disabled = true;
+    input.disabled = true;
     status.textContent = 'Compressing in your browser…';
     results.hidden = true;
     try {
@@ -160,7 +168,7 @@
       status.textContent = reached ? `Finished. The image is within your ${kb}KB maximum.` : `The smallest result from the selected settings is still above ${kb}KB. Try a larger target or smaller dimensions.`;
     } catch (error) {
       status.textContent = error.message || 'Something went wrong while resizing the image.';
-    } finally { resizeButton.disabled = false; }
+    } finally { resizeButton.disabled = false; input.disabled = false; }
   });
 
   window.addEventListener('beforeunload', () => { cleanupUrl(originalUrl); cleanupUrl(resultUrl); closeBitmap(); });
