@@ -88,3 +88,22 @@ Volumes are estimates from the supplied keyword research, not a promise of traff
 ## Current tracking gap
 
 Search Console access for the `buildcalc.co.in` domain has not yet been connected in the working session. Search Console query and page performance therefore cannot yet be used to make ranking claims or validate the keyword map. The supplied Semrush estimates and SERP research are planning inputs, not observed PhotoTools rankings.
+
+
+## Deployment configuration review (24 December 2026)
+
+- The PhotoTools static site lives in `photo-resizer-site/`, while the Git repository root previously had no Wrangler config. Cloudflare Workers Builds requires the Wrangler config to be in the configured root directory and the Worker name to match the dashboard Worker name.
+- A repository-root `wrangler.jsonc` now points static assets to `./photo-resizer-site` and keeps the Worker name `buildcalc`. This supports a repository-root Workers Builds configuration. If the Cloudflare Build settings explicitly set Root directory to `photo-resizer-site`, the nested Wrangler config remains valid instead.
+- Build command for this plain static HTML site should be blank; deploy command can remain `npx wrangler deploy`. Do not change Cloudflare DNS, routes, domains, SSL, production branch, or production deployment as part of this PR.
+- The Cloudflare PR check reported a failed build and no deployment on commit `0c97b447`. Re-run the preview after checking the configured Root directory and Wrangler file selection. Do not merge until a successful preview and functional QA are confirmed.
+
+## Keyword intent and cannibalization decisions
+
+- The dedicated 50KB tool page is the primary destination for transactional/tool intent: `compress image to 50kb`, `compress image to 50kb online`, `resize image to 50kb`, `photo resizer 50kb`, and close word-order variants. The tool page title/H1 now explicitly says Photo Resizer 50KB.
+- Keep `/blog/photo-resizer-50kb/` as an informational guide. Its article body and H1 have not been rewritten. It should support the tool page through contextual internal links without being treated as a competing transactional landing page.
+- Do not create separate URLs for `compress photo to 50kb`, `photo compress to 50kb`, and `image compress to 50kb`; treat them as natural variants on the 50KB tool page unless Search Console later proves a distinct intent.
+- The keyword mapping tool's generic clustering suggestions produced nested URLs under the 50KB page. Those suggestions are not adopted: the current flat target-size URLs are clearer and already implemented.
+
+## Backlink execution controls
+
+See `LINK-BUILDING-PLAYBOOK.md` for a practical, evidence-led outreach workflow. Build links through genuine usefulness, relevant editorial placement and natural anchors. Do not buy links, automate placements, create PBN links, or repeat exact-match anchors at scale. Semrush backlink profile and competitor-gap reports could not be retrieved in this session because the account has insufficient API units; no live backlink totals or gap prospects are claimed.
