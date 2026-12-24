@@ -141,7 +141,7 @@ Recent search-result observations show competing tools advertising combinations 
 
 ### Backlink execution
 
-Use [BACKLINK-OUTREACH.md](../BACKLINK-OUTREACH.md) for a small, relevant, no-budget outreach shortlist and tracking process. Treat every site as a prospect, not a guaranteed placement. Do not buy links, use automated link-building, exchange links at scale or demand exact-match anchors. Google documents these practices in its [spam policies](https://developers.google.com/search/docs/essentials/spam-policies).
+Use [BACKLINK-OUTREACH.md](BACKLINK-OUTREACH.md) for a small, relevant, no-budget outreach shortlist and tracking process. Treat every site as a prospect, not a guaranteed placement. Do not buy links, use automated link-building, exchange links at scale or demand exact-match anchors. Google documents these practices in its [spam policies](https://developers.google.com/search/docs/essentials/spam-policies).
 
 ### Analytics and measurement blockers
 
