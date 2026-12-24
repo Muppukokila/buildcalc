@@ -70,3 +70,7 @@ Do not buy followed links, use private blog networks, exchange links at scale, a
 ## 8. Current evidence limitation
 
 The Semrush backlink overview, referring-domain sample, anchor report and competitor gap report were unavailable on 24 December 2026 because the account did not have enough API units. This playbook is an execution plan, not a claim that any backlink opportunity has been verified.
+
+## 9. Researched prospect shortlist
+
+Use [BACKLINK-OUTREACH.md](BACKLINK-OUTREACH.md) for the current prospect list, public submission routes, editorial conditions, pitch angles and outreach tracker. The prospects are research leads only; they are not acquired links or guaranteed placements. Re-check each publisher's current rules before pitching.
