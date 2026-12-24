@@ -139,6 +139,23 @@ Recent search-result observations show competing tools advertising combinations 
 - consider batch processing only after the single-image workflow is reliable and memory-safe;
 - add real, reproducible before/after examples only after performing and recording those tests.
 
+
+### Live search-result competitor sample
+
+A fresh web search on 24 December 2026 surfaced the following competing tools/pages. This is a search-result sample, not a controlled rank-tracking export or a full feature test:
+
+| Example | Features visible in the result | Product lesson for PhotoTools |
+|---|---|---|
+| [2XL image compressor](https://www.2xl.in/compress-image-to-20kb) | Multiple small KB targets, browser-local processing claims and detailed form-oriented explanations. | Make target-limit behaviour and the difference between byte count and rounded KB explicit. Verify every privacy claim in our own code. |
+| [photoedit.in compressor](https://www.photoedit.in/tools/image-compressor-to-size) | Multiple presets, custom KB target, optional maximum dimension and browser processing. | Keep target and dimension controls easy to understand; do not imply exact output if the tool enforces a maximum. |
+| [Bhaway image compressor](https://bhawaybhalla.com/tools/image-compressor) | Multiple targets, batch-processing claim, format choices and before/after information. | Batch processing is a possible future feature, but only after single-image reliability and memory safety are proven. |
+| [ImageOnline](https://www.imageonline.co/) | Dedicated pages for multiple KB sizes, including 20KB, 30KB, 40KB and 50KB. | Size-specific pages are common in the SERP; ours must offer genuinely distinct guidance and a working preset rather than number-swapped boilerplate. |
+| [OnlineSuru](https://tools.onlinesuru.in/image-compressor) | Detailed dimensions, quality controls and document-oriented presets are visible. | A future portal-preset feature needs official, current source specifications; do not copy unverified dimensions or claim government approval. |
+| [IndiaPrint](https://indprints.com/free-tools/compress) | Multiple target presets and browser-based processing claims. | Make it easy to choose the right target and check the final download, without claiming unsupported batch or file types. |
+| [ApnaNetwork](https://apnanetwork.in/image-compressor/) | Multiple presets and automated quality/dimension adjustment claims. | Explain our own quality/dimension trade-off and show an honest “target not reached” state. |
+
+**Competitive gap to close:** PhotoTools currently provides a single-image workflow. The strongest near-term differentiators are reliable output byte reporting, clear target-reached status, a clean mobile workflow, transparent privacy behaviour and useful size-specific instructions. Batch processing, exact-pixel portal presets and additional formats are backlog ideas—not current features. Search snippets can be incomplete or promotional; test competitor tools directly before treating a claim as verified.
+
 ### Backlink execution
 
 Use [BACKLINK-OUTREACH.md](BACKLINK-OUTREACH.md) for a small, relevant, no-budget outreach shortlist and tracking process. Treat every site as a prospect, not a guaranteed placement. Do not buy links, use automated link-building, exchange links at scale or demand exact-match anchors. Google documents these practices in its [spam policies](https://developers.google.com/search/docs/essentials/spam-policies).
