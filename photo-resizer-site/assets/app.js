@@ -47,10 +47,10 @@
     $('resultPreview').removeAttribute('src');
     if (!sourceFile) { $('fileInfo').textContent = 'No image selected.'; resizeButton.disabled = true; return; }
     if (!['image/jpeg','image/png','image/webp'].includes(sourceFile.type)) {
-      status.textContent = 'Please choose a JPG, PNG or WebP image.'; sourceFile = null; $('fileInfo').textContent = 'Unsupported image format.'; resizeButton.disabled = true; return;
+      status.textContent = 'Please choose a JPG, PNG or WebP image.'; sourceFile = null; input.value = ''; $('fileInfo').textContent = 'Unsupported image format.'; resizeButton.disabled = true; return;
     }
     if (sourceFile.size > 20 * 1024 * 1024) {
-      status.textContent = 'This file is larger than the 20MB input limit.'; sourceFile = null; $('fileInfo').textContent = 'File exceeds the 20MB limit.'; resizeButton.disabled = true; return;
+      status.textContent = 'This file is larger than the 20MB input limit.'; sourceFile = null; input.value = ''; $('fileInfo').textContent = 'File exceeds the 20MB limit.'; resizeButton.disabled = true; return;
     }
     try {
       sourceBitmap = await createImageBitmap(sourceFile);
@@ -87,6 +87,7 @@
       }
     }
     if (width > 12000 || height > 12000 || width < 1 || height < 1) throw new Error('Enter valid dimensions between 1 and 12,000 pixels.');
+    if (width * height > 40000000) throw new Error('Choose output dimensions totaling 40 megapixels or fewer.');
     return { width, height };
   }
 
