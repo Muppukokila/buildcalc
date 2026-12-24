@@ -1,7 +1,4 @@
-# Apply HSTS to the canonical host and the www host.
-# Deliberately omit includeSubDomains and preload until every subdomain is confirmed HTTPS-only.
-https://buildcalc.co.in/*
-  Strict-Transport-Security: max-age=15552000
-
-https://www.buildcalc.co.in/*
+# Apply HSTS to static asset responses served by the Worker on the canonical host.
+# The www-to-apex redirect is handled at the Cloudflare edge, outside this Worker.
+/*
   Strict-Transport-Security: max-age=15552000
