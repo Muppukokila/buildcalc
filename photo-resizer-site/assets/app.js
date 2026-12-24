@@ -153,7 +153,7 @@
       $('downloadButton').href = resultUrl;
       const actualMime = blob.type || mime;
       const ext = actualMime === 'image/jpeg' ? 'jpg' : actualMime === 'image/png' ? 'png' : 'webp';
-      const baseName = (sourceFile.name || 'photo').replace(/\\.[^.]+$/, '').replace(/[^a-z0-9_-]+/gi, '-').replace(/^-+|-+$/g, '') || 'photo';
+      const baseName = (sourceFile.name || 'photo').replace(/\.[^.]+$/, '').replace(/[^a-z0-9_-]+/gi, '-').replace(/^-+|-+$/g, '') || 'photo';
       $('downloadButton').download = `${baseName}-${kb}kb.${ext}`;
       results.hidden = false;
       status.textContent = reached ? `Finished. The image is within your ${kb}KB maximum.` : `The smallest result from the selected settings is still above ${kb}KB. Try a larger target or smaller dimensions.`;
