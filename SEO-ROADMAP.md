@@ -107,3 +107,55 @@ Search Console access for the `buildcalc.co.in` domain has not yet been connecte
 ## Backlink execution controls
 
 See `LINK-BUILDING-PLAYBOOK.md` for a practical, evidence-led outreach workflow. Build links through genuine usefulness, relevant editorial placement and natural anchors. Do not buy links, automate placements, create PBN links, or repeat exact-match anchors at scale. Semrush backlink profile and competitor-gap reports could not be retrieved in this session because the account has insufficient API units; no live backlink totals or gap prospects are claimed.
+
+
+## Review update — 24 December 2026
+
+### Keyword ownership and cannibalization
+
+Keep each commercial/tool-intent cluster on one working compressor page:
+
+| Search intent | Primary page | Supporting phrases |
+|---|---|---|
+| General KB image reduction | / | reduce image size in kb online |
+| 20KB compressor | /compress-image-to-20kb/ | photo resizer 20kb; compress image to 20kb |
+| 30KB compressor | /compress-image-to-30kb/ | compress image to 30kb |
+| 40KB compressor | /compress-image-to-40kb/ | compress image to 40kb |
+| 50KB compressor / resizer | /compress-image-to-50kb/ | resize image to 50kb; photo resizer 50kb; compress image to 50kb; compress image to 50kb online; compress photo to 50kb; photo compress to 50kb; image compress to 50kb; compress image to 50kb jpg |
+| 100KB compressor | /compress-image-to-100kb/ | compress image to 100kb; photo resizer 100kb; resize photo to 100kb; photo resizer 100kb jpg; photo resize less than 100kb |
+| 150KB compressor | /compress-image-to-150kb/ | compress image to 150kb |
+
+The existing /blog/photo-resizer-50kb/ article remains informational. Its body copy must not be rewritten as part of this work. Keep its tool CTA pointed to /compress-image-to-50kb/ and avoid treating the blog article as the primary landing page for commercial tool searches. The SEO Keywords mapper flags some overlap because it matches titles, paths and topic labels mechanically; use actual SERP intent and Search Console query/page data to resolve conflicts rather than blindly following a generated map.
+
+### Current on-page audit snapshot
+
+The latest HTML audit in this working session returned 100/100 for the homepage and the six target-size tool pages, and 97/100 for the 50KB blog article. The blog audit's low-severity note was that the phrase “how to resize a photo to 50kb” is not in the H1. The article wording is intentionally protected; do not change it just to improve this diagnostic score. These scores do not measure backlinks, live rankings, real-user performance or tool correctness.
+
+### Content and competitor review
+
+Recent search-result observations show competing tools advertising combinations of exact byte targets, browser-local processing, batch compression, dimension presets and before/after checks. PhotoTools should not claim features it does not currently have. The present tool is a single-image workflow with JPG/PNG/WebP input, custom maximum KB, optional dimensions, preview and actual byte reporting. Potential product improvements should be tested before being advertised:
+- improve the accuracy/quality trade-off and communicate when a target is not reached;
+- test large portrait and landscape images, transparency, screenshots with text, mobile browsers and output-format fallback;
+- consider batch processing only after the single-image workflow is reliable and memory-safe;
+- add real, reproducible before/after examples only after performing and recording those tests.
+
+### Backlink execution
+
+Use [BACKLINK-OUTREACH.md](../BACKLINK-OUTREACH.md) for a small, relevant, no-budget outreach shortlist and tracking process. Treat every site as a prospect, not a guaranteed placement. Do not buy links, use automated link-building, exchange links at scale or demand exact-match anchors. Google documents these practices in its [spam policies](https://developers.google.com/search/docs/essentials/spam-policies).
+
+### Analytics and measurement blockers
+
+- The analytics connector currently shows GA4 account “BuildCalc” (ID 566734530), but no connected Google Search Console account. Confirm that GA4 is measuring the PhotoTools pages and not only legacy construction traffic.
+- Search Console must be connected and the domain property verified before using query/page impressions, clicks, CTR, average position, indexing and manual-action reports as evidence.
+- Semrush backlink reports were unavailable in this review because the account had zero API units remaining. No current backlink total, referring-domain list, anchor distribution or competitor backlink gap is claimed.
+- Do not install a new analytics/ad tracker without updating the privacy policy and obtaining any required consent.
+
+### Release gates
+
+Before merging this branch or deploying:
+1. Test the tool manually on desktop and mobile with JPG, PNG and WebP, transparent PNG, portrait/landscape images, large files and invalid files.
+2. Confirm every target-size page initializes the correct target and reports actual bytes; verify an above-target result is never described as successful.
+3. Validate sitemap URLs, robots.txt, canonical tags, structured data and internal links on the deployed build.
+4. Confirm Cloudflare's static asset root points to photo-resizer-site/; the Wrangler configuration is inside that directory and uses `assets.directory: "."`.
+5. Verify Search Console and GA4 data after deployment.
+6. Obtain explicit owner approval before merging to main or deploying to the production Worker.
