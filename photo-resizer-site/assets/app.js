@@ -10,32 +10,54 @@
   let resultUrl = null;
   let sourceBitmap = null;
 
+  function closeBitmap() {
+    if (sourceBitmap && typeof sourceBitmap.close === 'function') sourceBitmap.close();
+    sourceBitmap = null;
+  }
+
   $('year').textContent = new Date().getFullYear();
 
   function setTarget(kb) {
     target.value = String(kb);
-    document.querySelectorAll('.preset').forEach((b) => b.classList.toggle('active', Number(b.dataset.kb) === Number(kb)));
+    document.querySelectorAll('.preset').forEach((b) => {
+      const active = Number(b.dataset.kb) === Number(kb);
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-pressed', String(active));
+    });
   }
   document.querySelectorAll('.preset').forEach((button) => button.addEventListener('click', () => setTarget(button.dataset.kb)));
+  const pageTarget = Number(document.body.dataset.targetKb);
+  if (Number.isFinite(pageTarget) && pageTarget >= 5 && pageTarget <= 2048) setTarget(pageTarget);
   document.querySelectorAll('[data-preset-link]').forEach((link) => link.addEventListener('click', () => setTarget(link.dataset.presetLink)));
-  target.addEventListener('input', () => document.querySelectorAll('.preset').forEach((b) => b.classList.toggle('active', Number(b.dataset.kb) === Number(target.value))));
+  target.addEventListener('input', () => document.querySelectorAll('.preset').forEach((b) => {
+    const active = Number(b.dataset.kb) === Number(target.value);
+    b.classList.toggle('active', active);
+    b.setAttribute('aria-pressed', String(active));
+  }));
 
   function cleanupUrl(url) { if (url) URL.revokeObjectURL(url); }
   function bytesLabel(bytes) { return `${(bytes / 1024).toFixed(2)} KB (${bytes.toLocaleString()} bytes)`; }
 
   input.addEventListener('change', async () => {
     sourceFile = input.files && input.files[0] ? input.files[0] : null;
-    cleanupUrl(originalUrl); cleanupUrl(resultUrl); resultUrl = null; sourceBitmap = null;
+    cleanupUrl(originalUrl); cleanupUrl(resultUrl); originalUrl = null; resultUrl = null; closeBitmap();
     results.hidden = true;
+    $('fileInfo').textContent = sourceFile ? 'Checking selected image…' : 'No image selected.';
+    $('originalPreview').removeAttribute('src');
+    $('resultPreview').removeAttribute('src');
     if (!sourceFile) { $('fileInfo').textContent = 'No image selected.'; resizeButton.disabled = true; return; }
     if (!['image/jpeg','image/png','image/webp'].includes(sourceFile.type)) {
-      status.textContent = 'Please choose a JPG, PNG or WebP image.'; sourceFile = null; resizeButton.disabled = true; return;
+      status.textContent = 'Please choose a JPG, PNG or WebP image.'; sourceFile = null; $('fileInfo').textContent = 'Unsupported image format.'; resizeButton.disabled = true; return;
     }
     if (sourceFile.size > 20 * 1024 * 1024) {
-      status.textContent = 'This file is larger than the 20MB input limit.'; sourceFile = null; resizeButton.disabled = true; return;
+      status.textContent = 'This file is larger than the 20MB input limit.'; sourceFile = null; $('fileInfo').textContent = 'File exceeds the 20MB limit.'; resizeButton.disabled = true; return;
     }
     try {
       sourceBitmap = await createImageBitmap(sourceFile);
+      if (sourceBitmap.width * sourceBitmap.height > 40000000) {
+        closeBitmap(); sourceFile = null; $('fileInfo').textContent = 'Image dimensions are too large to process safely in this browser.';
+        status.textContent = 'Choose an image with 40 megapixels or fewer.'; resizeButton.disabled = true; return;
+      }
       originalUrl = URL.createObjectURL(sourceFile);
       $('originalPreview').src = originalUrl;
       $('fileInfo').textContent = `${sourceFile.name} · ${sourceBitmap.width} × ${sourceBitmap.height}px · ${bytesLabel(sourceFile.size)}`;
@@ -45,7 +67,7 @@
       status.textContent = 'Image ready. Choose a target size and resize.';
     } catch (error) {
       status.textContent = 'The image could not be opened. Try another file.';
-      sourceFile = null; resizeButton.disabled = true;
+      sourceFile = null; closeBitmap(); $('fileInfo').textContent = 'The image could not be opened.'; resizeButton.disabled = true;
     }
   });
 
@@ -72,9 +94,14 @@
     const canvas = document.createElement('canvas');
     canvas.width = width; canvas.height = height;
     const ctx = canvas.getContext('2d', { alpha: mime !== 'image/jpeg' });
+    if (!ctx) throw new Error('Your browser could not create an image canvas. Try another browser.');
     if (mime === 'image/jpeg') { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, width, height); }
     ctx.drawImage(sourceBitmap, 0, 0, width, height);
-    return new Promise((resolve) => canvas.toBlob(resolve, mime, quality));
+    return new Promise((resolve, reject) => canvas.toBlob((blob) => {
+      if (!blob) return reject(new Error('The browser could not encode this image.'));
+      if (blob.type !== mime) return reject(new Error(`This browser does not support ${mime.replace('image/','').toUpperCase()} output. Choose another format.`));
+      resolve(blob);
+    }, mime, quality));
   }
 
   async function bestBlob(width, height, mime, maxBytes) {
@@ -111,12 +138,12 @@
       let blob = null;
       let finalWidth = width, finalHeight = height;
       // Reduce dimensions gradually only if quality adjustment alone cannot reach the requested maximum.
-      for (let pass = 0; pass < 12; pass++) {
+      for (let pass = 0; pass < 32; pass++) {
         blob = await bestBlob(finalWidth, finalHeight, mime, maxBytes);
         if (blob && blob.size <= maxBytes) break;
         if (finalWidth <= 160 || finalHeight <= 160) break;
-        finalWidth = Math.max(160, Math.floor(finalWidth * 0.88));
-        finalHeight = Math.max(160, Math.floor(finalHeight * 0.88));
+        finalWidth = Math.max(160, Math.floor(finalWidth * 0.85));
+        finalHeight = Math.max(160, Math.floor(finalHeight * 0.85));
       }
       if (!blob) throw new Error('Compression failed. Try another image or format.');
       cleanupUrl(resultUrl); resultUrl = URL.createObjectURL(blob);
@@ -124,8 +151,10 @@
       const reached = blob.size <= maxBytes;
       $('resultDetails').textContent = `Output: ${bytesLabel(blob.size)} · ${finalWidth} × ${finalHeight}px · ${mime.replace('image/','').toUpperCase()}${reached ? ' · Within target' : ' · Target not reached'}`;
       $('downloadButton').href = resultUrl;
-      const ext = mime === 'image/jpeg' ? 'jpg' : mime === 'image/png' ? 'png' : 'webp';
-      $('downloadButton').download = `resized-photo-${kb}kb.${ext}`;
+      const actualMime = blob.type || mime;
+      const ext = actualMime === 'image/jpeg' ? 'jpg' : actualMime === 'image/png' ? 'png' : 'webp';
+      const baseName = (sourceFile.name || 'photo').replace(/\\.[^.]+$/, '').replace(/[^a-z0-9_-]+/gi, '-').replace(/^-+|-+$/g, '') || 'photo';
+      $('downloadButton').download = `${baseName}-${kb}kb.${ext}`;
       results.hidden = false;
       status.textContent = reached ? `Finished. The image is within your ${kb}KB maximum.` : `The smallest result from the selected settings is still above ${kb}KB. Try a larger target or smaller dimensions.`;
     } catch (error) {
@@ -133,5 +162,5 @@
     } finally { resizeButton.disabled = false; }
   });
 
-  window.addEventListener('beforeunload', () => { cleanupUrl(originalUrl); cleanupUrl(resultUrl); });
+  window.addEventListener('beforeunload', () => { cleanupUrl(originalUrl); cleanupUrl(resultUrl); closeBitmap(); });
 })();

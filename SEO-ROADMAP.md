@@ -1,0 +1,90 @@
+# PhotoTools SEO Roadmap
+
+**Project:** PhotoTools on https://buildcalc.co.in/  
+**Research snapshot:** 15 December 2026 (keyword volumes and difficulty supplied by the site owner).  
+**Implementation branch:** `phototools-seo-review`
+
+## Objective and limits
+
+Build a genuinely useful browser-based image compressor and earn relevant organic visibility for the supplied India keyword set. No tool, checklist, backlink count, or SEO score can guarantee a #1 Google position. Rankings depend on the live SERP, competitors, user satisfaction, site reputation, technical reliability and changes to Google Search.
+
+## Keyword-to-page map
+
+Use one useful page for each distinct target-size intent. Do not create separate near-duplicate pages for word-order variants such as “photo compress” and “compress photo” unless Search Console and live SERPs later show clearly different intent.
+
+| Priority as supplied | Keyword | India monthly volume | KD | CPC | Target URL |
+|---:|---|---:|---:|---:|---|
+| 1 | resize image to 50kb | 49,500 | 20 | ₹7.39 | /compress-image-to-50kb/ |
+| 2 | photo resizer 50kb | 14,800 | 22 | ₹10.16 | /compress-image-to-50kb/ |
+| 3 | photo resizer 100kb | 9,900 | 19 | ₹6.46 | /compress-image-to-100kb/ |
+| 4 | photo resizer 20kb | 5,400 | 19 | ₹16.63 | /compress-image-to-20kb/ |
+| 5 | compress image to 30kb | 5,400 | 16 | ₹3.70 | /compress-image-to-30kb/ |
+| 6 | compress image to 40kb | 4,400 | 18 | ₹1.85 | /compress-image-to-40kb/ |
+| 7 | reduce image size in kb online | 1,000 | 2 | ₹2.77 | / |
+| 8 | resize photo to 100kb | 1,000 | 23 | ₹8.32 | /compress-image-to-100kb/ |
+| 9 | compress image to 50kb online | 1,600 | 23 | ₹2.77 | /compress-image-to-50kb/ |
+| 10 | compress image to 20kb | 49,500 | 26 | ₹3.70 | /compress-image-to-20kb/ |
+| 11 | compress image to 100kb | 60,500 | 30 | ₹6.47 | /compress-image-to-100kb/ |
+| 12 | compress image to 50kb | 90,500 | 30 | ₹3.70 | /compress-image-to-50kb/ |
+| 13 | compress photo to 50kb | 6,600 | 25 | ₹3.70 | /compress-image-to-50kb/ |
+| 14 | photo compress to 50kb | 1,300 | 25 | ₹2.77 | /compress-image-to-50kb/ |
+| 15 | image compress to 50kb | 1,300 | 14 | ₹2.77 | /compress-image-to-50kb/ |
+| 16 | compress image to 50kb jpg | 720 | 25 | ₹6.46 | /compress-image-to-50kb/ |
+| 17 | photo resizer 100kb jpg | 480 | 21 | ₹6.47 | /compress-image-to-100kb/ |
+| (blank) | photo resize less than 100kb | 210 | 23 | ₹7.39 | /compress-image-to-100kb/ |
+| 20 | compress image to 150kb | 2,900 | 16 | ₹6.47 | /compress-image-to-150kb/ |
+
+Volumes are estimates from the supplied keyword research, not a promise of traffic. The blank priority and priority number 20 are retained exactly as supplied.
+
+## Page intent and content roles
+
+- **Homepage (/):** Broad utility page for “reduce image size in KB online”. Introduce the overall compressor, explain supported formats and link to all target-size pages.
+- **20KB page:** Dedicated working tool for the 20KB limit. Include exact byte threshold, image-quality caveat and real result feedback.
+- **50KB page:** Dedicated working tool for 50KB-related compression/resizing variants. Keep the existing long 50KB article informational; do not rewrite its article text. The article links to the tool page.
+- **100KB page:** Dedicated working tool for 100KB-related terms.
+- **30KB, 40KB and 150KB pages:** Lower-volume supporting pages, each with a functioning preselected target and useful size-specific explanations.
+- **Blog guide:** Informational how-to content. It must not replace or compete with the actual compressor pages for tool-intent searches.
+
+## Product quality requirements
+
+1. Show the actual output size in bytes and the displayed KB value. Explain the site's unit convention (1KB = 1,024 bytes) and avoid claiming an exact target when the tool only enforces a maximum.
+2. Report clearly when the selected target cannot be reached; never label an oversized result as successful.
+3. Preserve aspect ratio by default. Show the resulting dimensions and provide a before/after preview.
+4. Be explicit that PNG is lossless and may not reach very small targets; explain that JPG/WebP can reduce file size with lossy compression.
+5. Keep image processing local to the browser and verify that no image upload request is made before making privacy claims.
+6. Test portrait photos, landscapes, screenshots with text, transparent PNGs, very large dimensions, unsupported formats, mobile browsers and output-format fallback.
+7. Keep the file-size limit and pixel-dimension limit visible; handle decode/encode errors without stale previews or misleading status.
+
+## Technical SEO release checklist
+
+- One descriptive title, meta description and H1 per indexable page.
+- Self-referencing canonical URL, index/follow robots directive, correct language and viewport.
+- Open Graph/Twitter metadata and meaningful alt text for content images.
+- Valid JSON-LD only for content visible on the page; no fabricated ratings, reviews or authorship.
+- Internal links between homepage, size pages and the informational guide.
+- XML sitemap includes only canonical, indexable URLs; robots.txt references the sitemap.
+- No broken links, duplicate titles, accidental noindex, mixed-content assets or missing favicon.
+- Mobile usability and real Core Web Vitals checked on deployed pages, not inferred from a desktop Lighthouse score.
+- Confirm the static hosting build uses `photo-resizer-site/` as its asset root (the Wrangler config is inside that directory).
+
+## Off-page strategy
+
+- Earn links through genuinely useful demos, original compression tests, practical tutorials and relevant student/technology/photo communities.
+- Submit to a small number of relevant, legitimate tool directories where the listing is editorially appropriate.
+- Contact relevant education, exam-preparation and photography publishers with a useful resource, not a generic link request.
+- Publish short demonstrations that show real input/output bytes and link to the matching tool page.
+- Avoid paid link schemes, private blog networks, automated comments, bulk directory submissions, irrelevant guest posts and exact-match anchor spam.
+- Track referring domains, placement relevance, referral visits and whether links are indexed; do not treat third-party DA/DR/AS as Google ranking factors.
+
+## Measurement and iteration
+
+1. Verify the domain property in Google Search Console and submit `/sitemap.xml` after the reviewed site is deployed.
+2. Confirm GA4 is measuring the PhotoTools pages, not legacy construction-calculator URLs.
+3. Record baseline impressions, clicks, CTR, average position and queries by landing page.
+4. Review Search Console weekly during launch; inspect query/page pairs and fix cannibalization only when the data supports it.
+5. Use page-level conversion events (file selected, compression completed, target reached, download clicked) only after a privacy-aware analytics implementation is approved and disclosed in the privacy policy.
+6. Recheck titles, page content and SERP competitors monthly. Expand only when a new page serves a distinct search intent.
+
+## Current tracking gap
+
+Search Console access for the `buildcalc.co.in` domain has not yet been connected in the working session. Search Console query and page performance therefore cannot yet be used to make ranking claims or validate the keyword map. The supplied Semrush estimates and SERP research are planning inputs, not observed PhotoTools rankings.
