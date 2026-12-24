@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Image Resizing & Compression Guides | PhotoTools Blog</title>
+  <meta name="description" content="Read practical image resizing and compression guides, with tips for JPG, PNG, WebP and online upload size limits.">
+
+  <link rel="canonical" href="https://buildcalc.co.in/blog/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PhotoTools Blog – Image Resizing and Compression Guides">
+  <meta property="og:description" content="Practical guides to resizing, compressing and optimizing images online.">
+  <meta property="og:url" content="https://buildcalc.co.in/blog/">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="PhotoTools Blog">
+  <meta name="twitter:description" content="Guides to image resizing and compression.">
+
+  <meta name="robots" content="index,follow">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.7;
+      color: #202938;
+      background: #f7f9fc;
+    }
+
+    a { color: #155eef; }
+
+    .site-header {
+      background: #fff;
+      border-bottom: 1px solid #e5eaf1;
+    }
+
+    .nav {
+      max-width: 1080px;
+      margin: auto;
+      padding: 17px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      color: #172b4d;
+      font-size: 21px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .navlinks a {
+      color: #344054;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 55px auto;
+      padding: 0 22px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      color: #172b4d;
+      font-size: clamp(30px, 5vw, 42px);
+      line-height: 1.2;
+    }
+
+    .intro {
+      color: #596579;
+      margin-bottom: 32px;
+    }
+
+    .article-card {
+      background: #fff;
+      border: 1px solid #e5eaf1;
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: 0 4px 18px rgba(20, 40, 80, .04);
+    }
+
+    .article-card h2 {
+      margin: 0 0 10px;
+      font-size: 23px;
+      line-height: 1.35;
+    }
+
+    .article-card h2 a {
+      color: #172b4d;
+      text-decoration: none;
+    }
+
+    .article-card h2 a:hover {
+      text-decoration: underline;
+    }
+
+    .article-card p {
+      color: #596579;
+      margin: 0 0 15px;
+    }
+
+    .read-link {
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .site-footer {
+      margin-top: 70px;
+      padding: 25px 22px;
+      text-align: center;
+      color: #667085;
+      background: #fff;
+      border-top: 1px solid #e5eaf1;
+      font-size: 14px;
+    }
+
+    .site-footer nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 10px;
+    }
+
+    .site-footer a {
+      color: #475467;
+      text-decoration: none;
+    }
+
+    .blog-help {
+      margin-top: 38px;
+      padding: 26px;
+      background: #fff;
+      border: 1px solid #e5eaf1;
+      border-radius: 14px;
+    }
+
+    .blog-help h2 {
+      margin: 0 0 12px;
+      color: #172b4d;
+      font-size: 23px;
+      line-height: 1.35;
+    }
+
+    .blog-help h3 {
+      margin: 24px 0 8px;
+      color: #172b4d;
+      font-size: 18px;
+    }
+
+    .blog-help p,
+    .blog-help li {
+      color: #596579;
+    }
+
+    .blog-help ul {
+      padding-left: 22px;
+    }
+
+    .blog-help li {
+      margin-bottom: 8px;
+    }
+
+    .blog-help a {
+      font-weight: 600;
+    }
+
+    @media (max-width: 600px) {
+      .nav { align-items: flex-start; }
+      .navlinks { gap: 13px; }
+      main { margin-top: 38px; }
+      .article-card { padding: 20px; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Image Resizing and Compression Guides",
+    "url": "https://buildcalc.co.in/blog/",
+    "description": "Practical guides to image resizing, photo compression, file formats and online upload requirements.",
+    "isPartOf": {"@type": "WebSite", "name": "PhotoTools", "url": "https://buildcalc.co.in/"},
+    "mainEntity": {
+      "@type": "ItemList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "url": "https://buildcalc.co.in/blog/photo-resizer-50kb/", "name": "How to Resize a Photo to 50KB Online"}
+      ]
+    }
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="/">PhotoTools</a>
+      <div class="navlinks">
+        <a href="/#tool">Photo Resizer</a>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Image Resizing and Compression Guides</h1>
+    <p class="intro">
+      Explore image resizing and compression guides for online forms, websites and everyday use. Learn how file size, pixel dimensions and image formats affect the result.
+    </p>
+
+    <article class="article-card">
+      <h2>
+        <a href="/blog/photo-resizer-50kb/">
+          Photo Resizer 50KB: The Ultimate Guide to Reducing Image Size Online for Free
+        </a>
+      </h2>
+      <p>
+        Learn how to reduce image file sizes, understand compression methods
+        and prepare photos for upload requirements with a free online tool.
+      </p>
+      <a class="read-link" href="/blog/photo-resizer-50kb/">
+        Read the complete guide →
+      </a>
+    </article>
+    <section class="blog-help" aria-labelledby="image-guides-heading">
+      <h2 id="image-guides-heading">Explore Image Resizing and Compression</h2>
+
+      <p>
+        Image files sometimes need to meet a specific size limit before they
+        can be uploaded to an online form, added to a website or shared.
+        Understanding the difference between image dimensions and file size
+        can help you prepare a suitable image.
+      </p>
+
+      <h3>Choose an image size for your requirement</h3>
+
+      <p>
+        Some upload requirements specify a maximum file size rather than
+        particular image dimensions. PhotoTools lets you try common file-size
+        targets, including 20KB, 50KB and 100KB, or enter a custom limit.
+        The result can depend on the original image, its format and its
+        dimensions.
+      </p>
+
+      <p>
+        Choose a dedicated tool for your target: <a href="/compress-image-to-20kb/">20KB image compressor</a>,
+        <a href="/compress-image-to-50kb/">50KB image compressor</a> or
+        <a href="/compress-image-to-100kb/">100KB image compressor</a>.
+        You can also <a href="/#tool">open the general image resizer</a> for a custom target.
+      </p>
+
+      <h3>Understand image compression</h3>
+
+      <p>
+        Resizing changes an image's pixel dimensions, while compression
+        changes how image data is stored. These approaches can be used
+        separately or together to reduce a file's size. The best approach
+        depends on the image and the upload requirements.
+      </p>
+
+      <h3>Work with common image formats</h3>
+
+      <p>
+        JPEG, PNG and WebP are commonly used image formats, but they handle
+        image data differently. The format you choose can affect file size,
+        visual quality and compatibility with the website or form where
+        you plan to upload the image.
+      </p>
+
+      <h3>Read the step-by-step guide</h3>
+
+      <p>
+        For a practical walkthrough, read our
+        <a href="/blog/photo-resizer-50kb/">guide to resizing a photo to 50KB</a>.
+        It explains compression methods, common problems and ways to prepare
+        an image for an upload requirement.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> PhotoTools. Free online image tools and guides.</p>
+    <nav aria-label="Footer navigation">
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/terms/">Terms</a>
+      <a href="/disclaimer/">Disclaimer</a>
+    </nav>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compress Image to 150KB Online Free | PhotoTools</title>
+  <meta name="description" content="Compress image to 150KB online with PhotoTools. Reduce JPG, PNG or WebP files, preview the result and download the processed image.">
+  <link rel="canonical" href="https://buildcalc.co.in/compress-image-to-150kb/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Compress Image to 150KB Online Free | PhotoTools">
+  <meta property="og:description" content="Compress an image to a maximum of 150KB online. Adjust JPG, PNG or WebP output, preview the result and download the processed file.">
+  <meta property="og:url" content="https://buildcalc.co.in/compress-image-to-150kb/">
+  <meta property="og:site_name" content="PhotoTools">
+  <meta property="og:image" content="https://buildcalc.co.in/assets/images/photo-resizer-social.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Compress Image to 150KB Online Free | PhotoTools">
+  <meta name="twitter:description" content="Compress an image to a maximum of 150KB online. Adjust JPG, PNG or WebP output, preview the result and download the processed file.">
+  <meta name="twitter:image" content="https://buildcalc.co.in/assets/images/photo-resizer-social.webp">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Compress Image to 150KB Online","url":"https://buildcalc.co.in/compress-image-to-150kb/","description":"Compress an image to a maximum of 150KB online. Adjust JPG, PNG or WebP output, preview the result and download the processed file.","isPartOf":{"@type":"WebSite","name":"PhotoTools","url":"https://buildcalc.co.in/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://buildcalc.co.in/"},{"@type":"ListItem","position":2,"name":"Compress Image to 150KB Online","item":"https://buildcalc.co.in/compress-image-to-150kb/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Will the tool always preserve the original image quality?","acceptedAnswer":{"@type":"Answer","text":"No. Reaching a smaller file size may require lossy compression or smaller dimensions. Preview the result and compare important details before downloading."}},{"@type":"Question","name":"Are my photos uploaded to PhotoTools?","acceptedAnswer":{"@type":"Answer","text":"The resizing code processes the selected image in your browser. It does not send the image to the PhotoTools website server."}},{"@type":"Question","name":"Can I keep the original image dimensions?","acceptedAnswer":{"@type":"Answer","text":"The tool tries quality adjustment first for JPG and WebP. If the selected maximum cannot be reached, it may reduce dimensions while keeping the aspect ratio. Check the output dimensions shown with the result."}},{"@type":"Question","name":"Which output format should I choose?","acceptedAnswer":{"@type":"Answer","text":"JPG is commonly used for photographs. WebP can create smaller files when the destination accepts it. PNG preserves transparency and uses lossless compression, so it may not reach a very small target."}}]}]}</script>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body data-target-kb="150">
+  <header class="site-header">
+    <a class="brand" href="/">PhotoTools</a>
+    <nav aria-label="Main navigation">
+      <a href="/#tool">Image Compressor</a>
+      <a href="/compress-image-to-20kb/">20KB</a>
+      <a href="/compress-image-to-50kb/">50KB</a>
+      <a href="/compress-image-to-100kb/">100KB</a>
+      <a href="/blog/">Blog</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Free browser-based image compressor</p>
+      <h1>Compress Image to 150KB Online</h1>
+      <p>Reduce a large photo to a maximum of 150KB with a free online image compressor. Choose your file, check the preview and download the smaller image after verifying its size and dimensions.</p>
+    </section>
+    <section class="tool-card" id="tool" aria-labelledby="tool-title">
+      <h2 id="tool-title">Compress image to 150KB or less</h2>
+      <p class="muted">The 150KB maximum is selected automatically. You can change it or enter another target.</p>
+      <label class="upload-box" for="imageInput">
+        <span class="upload-icon" aria-hidden="true">＋</span>
+        <strong>Choose an image</strong>
+        <span>JPG, PNG or WebP · Maximum input 20MB</span>
+        <input id="imageInput" type="file" accept="image/jpeg,image/png,image/webp">
+      </label>
+      <p id="fileInfo" class="file-info" aria-live="polite">No image selected.</p>
+      <div class="settings-grid">
+        <fieldset>
+          <legend>Maximum file size</legend>
+          <div class="preset-row">
+            <button type="button" class="preset" data-kb="20" aria-pressed="false">20KB</button>
+            <button type="button" class="preset" data-kb="50" aria-pressed="false">50KB</button>
+            <button type="button" class="preset" data-kb="100" aria-pressed="false">100KB</button>
+          </div>
+          <label for="targetKB">Or enter a custom maximum (KB)</label>
+          <input id="targetKB" type="number" min="5" max="2048" value="150" step="1">
+          <p class="muted">PhotoTools uses 1KB = 1,024 bytes. 150KB = 153,600 bytes.</p>
+        </fieldset>
+        <fieldset>
+          <legend>Image dimensions (optional)</legend>
+          <div class="dimension-row">
+            <label>Width (px)<input id="widthInput" type="number" min="1" max="12000" placeholder="Original"></label>
+            <label>Height (px)<input id="heightInput" type="number" min="1" max="12000" placeholder="Original"></label>
+          </div>
+          <label class="check-row"><input id="keepRatio" type="checkbox" checked> Maintain aspect ratio</label>
+        </fieldset>
+      </div>
+      <div class="format-row">
+        <label for="outputFormat">Output format</label>
+        <select id="outputFormat">
+          <option value="image/jpeg">JPG (recommended for photos)</option>
+          <option value="image/webp">WebP</option>
+          <option value="image/png">PNG (may not reach a small target)</option>
+        </select>
+      </div>
+      <button id="resizeButton" class="primary-button" type="button" disabled>Compress image</button>
+      <p id="status" class="status" role="status" aria-live="polite">Select an image to begin.</p>
+      <div id="results" class="results" hidden>
+        <div class="preview-grid">
+          <figure><figcaption>Original image</figcaption><img id="originalPreview" alt="Original image preview"></figure>
+          <figure><figcaption>Compressed image</figcaption><img id="resultPreview" alt="Compressed image preview"></figure>
+        </div>
+        <div class="result-details" id="resultDetails"></div>
+        <a id="downloadButton" class="download-button" href="#" download="compressed-image.150kb.jpg">Download compressed image</a>
+      </div>
+      <p class="privacy-note">Your selected image is processed in this browser by this tool. It is not sent to our website server by the resizing code.</p>
+    </section>
+    <section class="below-content">
+      <h2>How to compress an image to 150KB</h2>
+      <ol>
+        <li>Choose a JPG, PNG or WebP image from your device.</li>
+        <li>Confirm that the 150KB maximum is selected.</li>
+        <li>Choose the output format and add dimensions only if your upload form requires them.</li>
+        <li>Select Compress image and wait for the result.</li>
+        <li>Check the final byte count, dimensions and preview before downloading.</li>
+      </ol>
+      <h2>What does 150KB mean?</h2>
+      <p>PhotoTools treats one KB as 1,024 bytes. Therefore, 150KB is 153,600 bytes. Some websites use decimal kilobytes or round the displayed size, so follow the destination portal's own instructions when it specifies an exact byte limit.</p>
+      <h2>When should you use a 150KB image?</h2>
+      <p>A 150KB limit may suit upload forms that allow larger photographs than 20KB, 50KB or 100KB. Check the portal's current file format, dimensions and maximum-size rules before uploading.</p>
+      <h2>Check the image before you upload it</h2>
+      <p>A 150KB limit may be suitable when a destination allows a larger file, but do not assume that every portal accepts the same format or dimensions. Use the extra file-size allowance to avoid unnecessary quality loss, then check that the saved image still meets the destination's technical rules.</p>
+      <ul>
+        <li>Confirm the portal's maximum file size and allowed image formats.</li>
+        <li>Keep sufficient pixel dimensions for the intended display or print use.</li>
+        <li>Compare the preview and downloaded file before replacing your original.</li>
+      </ul>
+      <h2>Frequently asked questions</h2>
+      <h3>Will the tool always preserve the original image quality?</h3><p>No. Reaching a smaller file size may require lossy compression or smaller dimensions. Preview the result and compare important details before downloading.</p>
+      <h3>Are my photos uploaded to PhotoTools?</h3><p>The resizing code processes the selected image in your browser. It does not send the image to the PhotoTools website server.</p>
+      <h3>Can I keep the original image dimensions?</h3><p>The tool tries quality adjustment first for JPG and WebP. If the selected maximum cannot be reached, it may reduce dimensions while keeping the aspect ratio. Check the output dimensions shown with the result.</p>
+      <h3>Which output format should I choose?</h3><p>JPG is commonly used for photographs. WebP can create smaller files when the destination accepts it. PNG preserves transparency and uses lossless compression, so it may not reach a very small target.</p>
+      <h2>Other image size tools</h2>
+      <ul>
+        <li><a href="/compress-image-to-20kb/">Compress image to 20KB</a></li>
+        <li><a href="/compress-image-to-30kb/">Compress image to 30KB</a></li>
+        <li><a href="/compress-image-to-40kb/">Compress image to 40KB</a></li>
+        <li><a href="/compress-image-to-50kb/">Compress image to 50KB</a></li>
+        <li><a href="/compress-image-to-100kb/">Compress image to 100KB</a></li>
+        <li><a href="/compress-image-to-150kb/">Compress image to 150KB</a></li>
+      </ul>
+      <p>For more detail, read the <a href="/blog/photo-resizer-50kb/">PhotoTools guide to resizing a photo to 50KB</a> or return to the <a href="/">online image compressor</a>.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms</a><a href="/disclaimer/">Disclaimer</a>
+    <p>© <span id="year"></span> PhotoTools. Check the destination website's image requirements before uploading.</p>
+  </footer>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

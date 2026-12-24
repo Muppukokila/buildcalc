@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reduce Image Size in KB Online | Free Image Compressor</title>
+  <meta name="description" content="Reduce image size in KB online with a free photo resizer. Compress JPG, PNG or WebP files to a chosen maximum and preview the result.">
+  <link rel="canonical" href="https://buildcalc.co.in/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Reduce Image Size in KB Online – Free Image Compressor">
+  <meta property="og:description" content="Reduce image size in KB online. Compress JPG, PNG and WebP photos to a chosen maximum, preview the result and download it in your browser.">
+  <meta property="og:url" content="https://buildcalc.co.in/">
+  <meta property="og:site_name" content="PhotoTools">
+  <meta property="og:image" content="https://buildcalc.co.in/assets/images/photo-resizer-social.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PhotoTools online photo resizer interface">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Reduce Image Size in KB Online | PhotoTools">
+  <meta name="twitter:description" content="Reduce image size in KB online with PhotoTools. Preview and download your compressed image.">
+  <meta name="twitter:image" content="https://buildcalc.co.in/assets/images/photo-resizer-social.webp">
+  <meta name="twitter:image:alt" content="PhotoTools online photo resizer interface">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "PhotoTools",
+        "url": "https://buildcalc.co.in/"
+      },
+      {
+        "@type": "WebApplication",
+        "name": "Free Online Image Compressor and Photo Resizer",
+        "url": "https://buildcalc.co.in/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires a modern web browser with JavaScript enabled",
+        "description": "A free browser-based image compressor and photo resizer for reducing image file size to 20KB, 50KB, 100KB or a custom maximum."
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">PhotoTools</a>
+    <nav aria-label="Main navigation">
+      <a href="/#tool">Photo Resizer</a>
+      <a href="/blog/">Blog</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Free browser-based image tool</p>
+      <h1>Reduce Image Size in KB Online</h1>
+      <p>Use this free online image compressor and photo resizer to reduce JPG, PNG and WebP files to a chosen KB limit. Your image is processed in your browser, and you can preview the result before downloading.</p>
+    </section>
+
+    <section class="tool-card" id="tool" aria-labelledby="tool-title">
+      <h2 id="tool-title">Compress an image to a target KB size</h2>
+      <p class="muted">Choose a photo, set the maximum file size, and check the actual output bytes before downloading.</p>
+
+      <label class="upload-box" for="imageInput">
+        <span class="upload-icon" aria-hidden="true">＋</span>
+        <strong>Choose an image</strong>
+        <span>JPG, PNG or WebP · Maximum input 20MB</span>
+        <input id="imageInput" type="file" accept="image/jpeg,image/png,image/webp">
+      </label>
+      <p id="fileInfo" class="file-info" aria-live="polite">No image selected.</p>
+
+      <div class="settings-grid">
+        <fieldset>
+          <legend>Maximum file size</legend>
+          <div class="preset-row">
+            <button type="button" class="preset" data-kb="20">20KB</button>
+            <button type="button" class="preset active" data-kb="50">50KB</button>
+            <button type="button" class="preset" data-kb="100">100KB</button>
+          </div>
+          <label for="targetKB">Or enter a custom maximum (KB)</label>
+          <input id="targetKB" type="number" min="5" max="2048" value="50" step="1">
+        </fieldset>
+
+        <fieldset>
+          <legend>Image dimensions (optional)</legend>
+          <div class="dimension-row">
+            <label>Width (px)<input id="widthInput" type="number" min="1" max="12000" placeholder="Original"></label>
+            <label>Height (px)<input id="heightInput" type="number" min="1" max="12000" placeholder="Original"></label>
+          </div>
+          <label class="check-row"><input id="keepRatio" type="checkbox" checked> Maintain aspect ratio</label>
+        </fieldset>
+      </div>
+
+      <div class="format-row">
+        <label for="outputFormat">Output format</label>
+        <select id="outputFormat">
+          <option value="image/jpeg">JPG (recommended for photos)</option>
+          <option value="image/webp">WebP</option>
+          <option value="image/png">PNG (may not reach a small target)</option>
+        </select>
+      </div>
+
+      <button id="resizeButton" class="primary-button" type="button" disabled>Resize photo</button>
+      <p id="status" class="status" role="status" aria-live="polite">Select an image to begin.</p>
+
+      <div id="results" class="results" hidden>
+        <div class="preview-grid">
+          <figure><figcaption>Original image</figcaption><img id="originalPreview" alt="Original image preview"></figure>
+          <figure><figcaption>Compressed image</figcaption><img id="resultPreview" alt="Compressed image preview"></figure>
+        </div>
+        <div class="result-details" id="resultDetails"></div>
+        <a id="downloadButton" class="download-button" href="#" download="resized-photo.jpg">Download resized image</a>
+      </div>
+      <p class="privacy-note">Your selected image is processed in this browser by this tool. It is not sent to our website server by the resizing code.</p>
+    </section>
+
+    <section class="below-content">
+      <h2>Compress an image to a specific KB size</h2>
+      <p>Open the dedicated tool page for your required file-size limit. Each page starts with that target selected and explains what to check before submitting an image.</p>
+      <div class="info-grid">
+        <article><h3>Compress image to 20KB</h3><p>For forms and uploads with a small 20KB maximum.</p><a href="/compress-image-to-20kb/">Open 20KB image compressor</a></article>
+        <article><h3>Compress image to 50KB</h3><p>Prepare a photo for an upload limit of 50KB or less.</p><a href="/compress-image-to-50kb/">Open 50KB image compressor</a></article>
+        <article><h3>Compress image to 100KB</h3><p>Reduce a photo to a maximum of 100KB.</p><a href="/compress-image-to-100kb/">Open 100KB image compressor</a></article>
+        <article><h3>Compress image to 30KB</h3><p>Choose a smaller custom target when the portal specifies 30KB.</p><a href="/compress-image-to-30kb/">Open 30KB image compressor</a></article>
+        <article><h3>Compress image to 40KB</h3><p>Set a 40KB maximum and verify the actual output size.</p><a href="/compress-image-to-40kb/">Open 40KB image compressor</a></article>
+        <article><h3>Compress image to 150KB</h3><p>Use a 150KB maximum for larger image upload limits.</p><a href="/compress-image-to-150kb/">Open 150KB image compressor</a></article>
+      </div>
+      <h2>Need instructions?</h2>
+      <p>Read our <a href="/blog/photo-resizer-50kb/">guide to resizing a photo to 50KB</a> for explanations of file formats, dimensions and compression.</p>
+    </section>
+
+    <section class="below-content" aria-labelledby="how-to-resize-heading">
+      <h2 id="how-to-resize-heading">How to Resize a Photo to a Specific KB Size</h2>
+      <p>
+        Some websites and online application forms set a maximum file size
+        for uploaded photographs. If your image is larger than the permitted
+        limit, you may need to reduce its file size before uploading it.
+      </p>
+      <ol>
+        <li>Choose a JPG, PNG or WebP image from your device.</li>
+        <li>Select the required maximum size: 20KB, 50KB or 100KB.</li>
+        <li>Enter custom dimensions if the destination also specifies image dimensions.</li>
+        <li>Choose an output format and select the resize button.</li>
+        <li>Preview the result and download it if it meets your requirements.</li>
+      </ol>
+      <p>
+        A maximum file-size target does not guarantee that every image will
+        look identical after compression. The result depends on the original
+        image, its dimensions, format and visual complexity. Always check
+        the downloaded file against the destination's requirements.
+      </p>
+      <p><a href="#tool">Try the free photo resizer</a> to prepare your image.</p>
+
+      <h2>JPG vs PNG vs WebP: Which Image Format Should You Choose?</h2>
+      <div class="info-grid">
+        <article>
+          <h3>JPG</h3>
+          <p>
+            JPG is commonly used for photographs. Its lossy compression
+            can reduce file size, although stronger compression may affect
+            image quality.
+          </p>
+        </article>
+        <article>
+          <h3>PNG</h3>
+          <p>
+            PNG supports lossless compression and transparency. Photographs
+            saved as PNG can remain relatively large, so this format may
+            not always be suitable for a very small file-size limit.
+          </p>
+        </article>
+        <article>
+          <h3>WebP</h3>
+          <p>
+            WebP supports both lossy and lossless compression. It can be
+            useful when the destination website or application accepts it.
+          </p>
+        </article>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+
+      <h3>Can I resize a photo to exactly 50KB?</h3>
+      <p>
+        The tool attempts to create an image within your selected maximum
+        file size. The final file may be smaller than 50KB. Check the
+        downloaded file size before submitting it.
+      </p>
+
+      <h3>Can I reduce an image to 20KB or 100KB?</h3>
+      <p>
+        Yes. Select the 20KB or 100KB preset, or enter a custom maximum
+        file size in the tool.
+      </p>
+
+      <h3>Does resizing change image dimensions?</h3>
+      <p>
+        Reducing file size and changing pixel dimensions are different
+        operations. You can optionally enter a width and height in the
+        tool. Enable maintain aspect ratio to preserve the image's
+        proportions when resizing.
+      </p>
+
+      <h3>Which format is best for reducing photo size?</h3>
+      <p>
+        JPG is a common choice for photographs. WebP is another option
+        when supported by the destination. PNG can produce larger files,
+        particularly for detailed photographs.
+      </p>
+
+      <h3>Are my photos uploaded to a server?</h3>
+      <p>
+        The resizing code processes your selected image in your browser.
+        It does not send the image to the PhotoTools website server.
+      </p>
+
+      <h3>Why might an image not reach my selected file size?</h3>
+      <p>
+        Very small targets can be difficult to achieve while retaining
+        acceptable visual quality. Image dimensions, content and output
+        format can all affect the result. Try smaller dimensions or a
+        different supported output format if necessary.
+      </p>
+
+      <h2>More Image Resizing Guidance</h2>
+      <p>
+        Read our
+        <a href="/blog/photo-resizer-50kb/">step-by-step guide to resizing
+        a photo to 50KB</a> for more information about compression methods,
+        image quality and preparing photographs for upload.
+      </p>
+      <p>
+        You can also explore the
+        <a href="/blog/">PhotoTools image resizing and compression guides</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms</a><a href="/disclaimer">Disclaimer</a>
+    <p>© <span id="year"></span> PhotoTools. Check the destination website's image requirements before uploading.</p>
+  </footer>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>
