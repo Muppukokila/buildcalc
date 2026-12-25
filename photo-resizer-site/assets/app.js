@@ -150,9 +150,12 @@
       for (let pass = 0; pass < 32; pass++) {
         blob = await bestBlob(finalWidth, finalHeight, mime, maxBytes);
         if (blob && blob.size <= maxBytes) break;
-        if (finalWidth <= 160 || finalHeight <= 160) break;
-        finalWidth = Math.max(160, Math.floor(finalWidth * 0.85));
-        finalHeight = Math.max(160, Math.floor(finalHeight * 0.85));
+        const nextWidth = Math.round(finalWidth * 0.85);
+        const nextHeight = Math.round(finalHeight * 0.85);
+        // Keep the same scale on both axes. Stop before either side would fall below 160px.
+        if (nextWidth < 160 || nextHeight < 160) break;
+        finalWidth = nextWidth;
+        finalHeight = nextHeight;
       }
       if (!blob) throw new Error('Compression failed. Try another image or format.');
       cleanupUrl(resultUrl); resultUrl = URL.createObjectURL(blob);
