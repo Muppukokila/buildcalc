@@ -1,1 +1,5 @@
+.wrangler/
 wrangler.jsonc
+wrangler.toml
+.dev.vars
+.assetsignore
