@@ -1,0 +1,4 @@
+# Apply HSTS to static asset responses served by the Worker on the canonical host.
+# The www-to-apex redirect is handled at the Cloudflare edge, outside this Worker.
+/*
+  Strict-Transport-Security: max-age=15552000
