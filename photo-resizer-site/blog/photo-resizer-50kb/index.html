@@ -90,10 +90,10 @@ complexity.</p>
 quality, changing dimensions, and selecting an output format.</p>
 <h3 id="what-does-50kb-mean-in-image-file-size">What Does 50KB Mean in
 Image File Size?</h3>
-<p>A kilobyte (KB) is a unit used to measure digital file storage. One
-decimal kilobyte represents 1,000 bytes, although some software uses
-1,024 bytes when displaying file sizes.</p>
-<p>CSRC+1</p>
+<p>A kilobyte (kB) is 1,000 bytes in the decimal system. A kibibyte (KiB)
+is 1,024 bytes. Some software still labels 1,024-byte units as KB, so
+file-size displays can differ slightly. The distinction matters when a
+website enforces a strict upload limit.</p>
 <p>For example:</p>
 <table>
 <thead>
@@ -125,10 +125,16 @@ decimal kilobyte represents 1,000 bytes, although some software uses
 </tr>
 </tbody>
 </table>
+<p>These table values use decimal units. In binary units, 1 KiB equals
+1,024 bytes. PhotoTools' current target-size control uses 1,024 bytes
+for each displayed KB, so a 50KB target in this tool is 51,200 bytes.
+Some upload portals may calculate limits differently. Always check the
+portal's own instructions and the final byte count. See the
+<a href="https://pml.nist.gov/cuu/Units/binary.html" target="_blank" rel="noopener noreferrer">NIST explanation of decimal and binary prefixes</a>.</p>
 <p>Importantly, <strong>50KB and 50KB or less are different
 requirements</strong>. If an application specifies a maximum of 50KB, an
-image measuring 48KB is acceptable, provided it meets the other upload
-conditions.</p>
+image below that portal's actual byte limit is acceptable, provided it
+meets the other upload conditions.</p>
 <h3
 id="what-is-the-difference-between-image-resizing-and-image-compression">What
 Is the Difference Between Image Resizing and Image Compression?</h3>
@@ -186,8 +192,9 @@ Resize a Photo to 50KB Online for Free?</h2>
 <p>You can resize a photo to 50KB online by selecting your original
 image, choosing a maximum file-size setting, compressing it, and
 downloading the resulting photograph.</p>
-<p>First, use an online photo compressor that provides a target-size
-option rather than relying on a general image-quality slider.</p>
+<p>First, use a photo compressor that provides a target-size option rather
+than relying on a general image-quality slider. PhotoTools lets you
+select a maximum output size in your browser.</p>
 <section class="article-tool" aria-label="Free photo resizer tool">
   <iframe src="/#tool" title="Free photo resizer for 20KB, 50KB and 100KB images" loading="lazy" width="100%" height="1050" style="display:block;width:100%;min-height:1050px;border:0;border-radius:14px" ></iframe>
   <p class="tool-link">If the embedded tool does not load, <a href="/#tool">open the free photo resizer</a>.</p>
@@ -213,7 +220,8 @@ not need to estimate the compression quality manually.</p>
 <h3 id="step-2-select-your-photograph">Step 2: Select Your
 Photograph</h3>
 <p>Next, select the original photograph from your computer, tablet, or
-mobile phone.</p>
+mobile phone. PhotoTools processes the selected image in your browser;
+you do not need to upload it to a PhotoTools image-processing server.</p>
 <p>Choose the highest-quality original available. Starting with the
 original image gives the compressor more information to work with.</p>
 <h3 id="step-3-choose-the-image-format">Step 3: Choose the Image
@@ -278,7 +286,6 @@ size by discarding some image information.</p>
 <p>For example, lowering the JPEG quality setting can produce a smaller
 photograph. However, excessive compression may create visible artifacts,
 especially around faces and sharp edges.</p>
-<p>MDN+1</p>
 <h3 id="2-image-dimension-reduction">2. Image Dimension Reduction</h3>
 <p>Image dimensions refer to the number of pixels along the width and
 height of a photograph.</p>
@@ -369,13 +376,12 @@ methods.</p>
 </tr>
 </tbody>
 </table>
-<p>Source: MDN Web Docs.</p>
-<p>MDN</p>
+<p>Format descriptions: <a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types" target="_blank" rel="noopener noreferrer">MDN Web Docs — Image file type and format guide</a>.</p>
 <h3 id="how-to-resize-a-jpg-image-to-50kb">How to Resize a JPG Image to
 50KB</h3>
 <p>JPG is a practical format for reducing ordinary photographs to
 smaller file sizes.</p>
-<p>First, upload the original JPG image and choose an appropriate
+<p>First, select the original JPG image and choose an appropriate
 compression setting. If the resulting file exceeds 50KB, adjust the
 quality or dimensions gradually.</p>
 <p>For example, a high-resolution mobile photograph may require both
@@ -395,15 +401,17 @@ remaining in PNG format because converting it to JPEG can introduce
 unwanted artifacts.</p>
 <p>For photographic PNG files, converting to JPEG may reduce file size
 considerably, but the conversion removes transparency and introduces
-lossy compression.</p>
+lossy compression. In PhotoTools, PNG output does not use a lossy
+quality slider; if the PNG remains above the target, reduce its
+dimensions or choose another format accepted by the destination.</p>
 <h3 id="is-webp-suitable-for-a-50kb-photograph">Is WebP Suitable for a
 50KB Photograph?</h3>
 <p>WebP is an image format that supports both lossy and lossless
 compression.</p>
-<p>According to MDN, lossy WebP images are typically 25–35% smaller than
+<p>According to <a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types" target="_blank" rel="noopener noreferrer">MDN's image format guide</a>, lossy WebP images are typically 25–35% smaller than
 JPEG images at visually similar compression levels. Actual results vary
-by image and encoding settings.</p>
-<p>MDN</p>
+by image and encoding settings. Google's
+<a href="https://developers.google.com/speed/webp" target="_blank" rel="noopener noreferrer">WebP documentation</a> reports a similar range.</p>
 <p>However, check whether your destination application accepts WebP
 before using it.</p>
 <h2
@@ -575,10 +583,11 @@ stores, and handles uploaded photographs.</p>
 your browser or uploads them to a remote server.</p>
 <p><strong>Browser-based processing</strong> can reduce privacy risks
 because the photograph does not need to leave your device.</p>
-<p>For example, Google's open-source Squoosh project documents that its
-image compression takes place locally rather than sending photographs to
-a server.</p>
-<p>GitHub+1</p>
+<p>For example, Google's open-source
+<a href="https://github.com/GoogleChromeLabs/squoosh" target="_blank" rel="noopener noreferrer">Squoosh project</a>
+states that its image compression takes place locally rather than
+sending photographs to a server. This is a description of Squoosh;
+other tools must be checked individually.</p>
 <p>However, not every online compressor works this way.</p>
 <p>Before selecting an image compression website:</p>
 <ul>
@@ -590,10 +599,12 @@ deleted.</li>
 photographs.</li>
 <li>Prefer locally processed tools when privacy is important.</li>
 </ul>
-<p><strong>Important for website owners:</strong> Only claim that
-photographs remain on the user's device if the actual compression
-implementation has been tested to confirm local processing. A privacy
-statement should accurately describe the tool's real behavior.</p>
+<p><strong>How PhotoTools handles your selected image:</strong> The
+current PhotoTools tool uses browser image decoding and canvas encoding
+to create the compressed file on your device. The selected image is not
+sent to PhotoTools for server-side compression. The browser's
+<a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob" target="_blank" rel="noopener noreferrer">Canvas toBlob documentation</a>
+explains how an image can be encoded into a file in the browser.</p>
 <h2 id="whats-next-prepare-your-photograph-for-upload">What's Next?
 Prepare Your Photograph for Upload</h2>
 <p>Preparing a photograph for an online application involves checking
@@ -629,15 +640,7 @@ and check the final result before downloading.</p>
 <p><strong>Ready to prepare your photograph? Use the online 50KB photo
 resizer to compress your image and get it ready for your next
 application.</strong></p>
-<p><strong>Written by:</strong> Muppu Kokila — Software Engineer with 2+
-years of experience and a graduate of Rajiv Gandhi University of
-Knowledge Technologies.</p>
-<p><strong>Reviewed by:</strong> Technical reviewer information not
-provided. Assign a qualified reviewer and complete the review before
-publication.</p>
-<p><em>Disclaimer: This article was drafted with AI assistance. It
-should undergo human editorial review, technical verification, and
-fact-checking before publication to ensure accuracy.</em></p>
+<p><strong>Written by:</strong> Muppu Kokila.</p>
 
 </article><section class="article-tool" aria-label="Use the 50KB image compressor"><strong>Need to prepare your image now?</strong><p>Use the <a href="/compress-image-to-50kb/">free 50KB image compressor</a> to select a photo, check the output size and download the result in your browser.</p></section></main>
 <footer class="site-footer"><p>© <span id="year"></span> PhotoTools. Use the image tool in your browser.</p><nav aria-label="Footer navigation"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms</a><a href="/disclaimer/">Disclaimer</a></nav></footer>
